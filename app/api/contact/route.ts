@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { parsePhoneNumberFromString } from 'libphonenumber-js'
 import { contactTopics, salociEmail } from '../../contact-data'
 
@@ -35,22 +37,21 @@ export async function POST(request: Request) {
 
   const key = process.env.RESEND_API_KEY
   const from = process.env.SALOCI_CONTACT_FROM
-  const templateId = process.env.SALOCI_CONTACT_TEMPLATE_ID?.trim()
-  const logoUrl = process.env.SALOCI_CONTACT_LOGO_URL?.trim() ?? ''
-  const logo = URL.canParse(logoUrl) ? new URL(logoUrl) : undefined
-  if (!key || !from) return Response.json({ error: 'E-mail indisponível.' }, { status: 503 })
 
-  const variables = {
+  const variables: Record<string, string> = {
     NOME: escapeHtml(name),
     TELEFONE: phone.formatInternational(),
     ASSUNTO: escapeHtml(topic),
     MENSAGEM: escapeHtml(description),
     WHATSAPP_NUMERO: phone.number.slice(1),
-    LOGO_URL: logo?.protocol === 'https:' ? escapeHtml(logo.href) : '',
   }
-  const useTemplate = templateId && variables.LOGO_URL && Object.values(variables).every(value => value.length <= 2000)
 
   try {
+    const [template, logo] = await Promise.all([
+      readFile(join(process.cwd(), 'docs/saloci-novo-contato.html'), 'utf8'),
+      readFile(join(process.cwd(), 'public/saloci-logo.png')),
+    ])
+    const html = template.replace(/\{\{\{([A-Z_]+)\}\}\}/g, (_, key: string) => variables[key] ?? '')
     const result = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
@@ -58,7 +59,14 @@ export async function POST(request: Request) {
         from,
         to: [salociEmail],
         subject: 'Novo contato pelo site — ' + topic,
-        ...(useTemplate ? { template: { id: templateId, variables } } : { text: ['Nome: ' + name, 'Telefone: ' + phone.formatInternational(), 'Assunto: ' + topic, '', description].join('\n') }),
+        html,
+        text: ['Nome: ' + name, 'Telefone: ' + phone.formatInternational(), 'Assunto: ' + topic, '', description, '', 'WhatsApp: https://wa.me/' + phone.number.slice(1)].join('\n'),
+        attachments: [{
+          filename: 'saloci-logo.png',
+          content: logo.toString('base64'),
+          content_type: 'image/png',
+          content_id: 'saloci-logo',
+        }],
       }),
       signal: AbortSignal.timeout(8000),
     })
@@ -68,5 +76,3 @@ export async function POST(request: Request) {
     return Response.json({ error: 'E-mail temporariamente indisponível.' }, { status: 502 })
   }
 }
-
-
