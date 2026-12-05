@@ -3,154 +3,103 @@
 import { useEffect, useRef } from 'react'
 import frames from './hero-frame-data.json'
 
-const frameDirectory = '/forest-frames-original/'
-const concurrency = 3
-const cacheSize = 7
+const source = '/figma-hero/forest-scroll-v1.mp4'
+const frameRate = frames.count / frames.duration
 
 export function HeroFrames() {
-  const surface = useRef<HTMLDivElement>(null)
+  const surface = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
-    const viewport = surface.current!
-    const track = viewport.closest<HTMLElement>('[data-hero-track]')
-    const stage = viewport.closest<HTMLElement>('.figma-hero')
-    const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    const data = matchMedia('(prefers-reduced-data: reduce)')
-    if (!track || !stage) return
+    const video = surface.current
+    const track = video?.closest<HTMLElement>('[data-hero-track]')
+    const stage = video?.closest<HTMLElement>('.figma-hero')
+    if (!video || !track || !stage) return
 
-    let sequence = 0
+    const preferences = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce)')
     let raf = 0
-    let cleanup: (() => void) | undefined
+    let top = 0
+    let height = 0
+    let travel = 0
 
-    function start() {
-      cleanup?.()
-      delete viewport.dataset.frame
-      viewport.replaceChildren()
-      if (motion.matches || data.matches) return
-      const id = ++sequence
-      const cache = new Map<number, HTMLImageElement>()
-      const pending = new Set<number>()
-      const failed = new Set<number>()
-      let target = -1
-      let direction = 1
-      let drawn = -1
-      let active = false
-      let playhead = 0
+    function update() {
+      raf = 0
+      if (document.hidden || preferences.matches) return
 
-      function paint(index: number, image: HTMLImageElement) {
-        viewport.replaceChildren(image)
-        drawn = index
-        viewport.dataset.frame = String(index)
+      const distance = window.scrollY - top
+      if (distance <= 1) {
+        delete video!.dataset.frame
+        return
       }
+      if (distance >= height || travel <= 0 || video!.readyState < 1 || video!.seeking) return
 
-      function showNearest() {
-        let best = drawn
-        let delta = drawn < 0 ? Infinity : Math.abs(drawn - target)
-        for (const index of cache.keys()) {
-          const next = Math.abs(index - target)
-          if (next < delta) {
-            best = index
-            delta = next
-          }
-        }
-        if (best !== drawn) {
-          const image = cache.get(best)
-          if (image) paint(best, image)
-        }
-      }
-
-      function loadNearby() {
-        if (!active || id !== sequence || document.hidden) return
-        for (const offset of [0, direction, direction * 2, -direction, direction * 3, -direction * 2]) {
-          if (pending.size >= concurrency) break
-          const index = target + offset
-          if (index < 0 || index >= frames.count || cache.has(index) || pending.has(index) || failed.has(index)) continue
-
-          const image = new Image(frames.width, frames.height)
-          image.alt = ''
-          image.decoding = 'async'
-          pending.add(index)
-          image.src = frameDirectory + String(index).padStart(3, '0') + '.webp'
-          void image.decode().then(() => {
-            if (id !== sequence || !active) return
-            cache.set(index, image)
-            if (cache.size > cacheSize) {
-              let farthest = index
-              for (const candidate of cache.keys()) {
-                if (Math.abs(candidate - target) > Math.abs(farthest - target)) farthest = candidate
-              }
-              cache.delete(farthest)
-            }
-            if (active) showNearest()
-          }).catch(() => failed.add(index)).finally(() => {
-            pending.delete(index)
-            loadNearby()
-          })
-        }
-      }
-
-      function update() {
-        raf = 0
-        if (document.hidden) return
-        const bounds = track!.getBoundingClientRect()
-        const travel = bounds.height - stage!.offsetHeight
-        active = bounds.bottom > 0 && bounds.top < -1 && travel > 0
-        if (!active) {
-          if (bounds.bottom <= 0) cache.clear()
-          if (bounds.top >= -1) {
-            delete viewport.dataset.frame
-            drawn = -1
-            target = -1
-            playhead = 0
-          }
-          return
-        }
-        const progress = Math.max(0, Math.min(1, -bounds.top / travel))
-        const position = progress * (frames.count - 1)
-        const gap = position - playhead
-        playhead = Math.abs(gap) < 0.21 ? position : playhead + gap * 0.34
-        const index = Math.round(playhead)
-        if (index !== target) direction = index > target ? 1 : -1
-        target = index
-        showNearest()
-        loadNearby()
-        if (playhead !== position) requestUpdate()
-      }
-
-      function requestUpdate() {
-        if (!raf) raf = requestAnimationFrame(update)
-      }
-
-      const resize = new ResizeObserver(requestUpdate)
-      resize.observe(track)
-      window.addEventListener('scroll', requestUpdate, { passive: true })
-      document.addEventListener('visibilitychange', requestUpdate)
-      requestUpdate()
-
-      cleanup = () => {
-        sequence++
-        cancelAnimationFrame(raf)
-        raf = 0
-        resize.disconnect()
-        window.removeEventListener('scroll', requestUpdate)
-        document.removeEventListener('visibilitychange', requestUpdate)
+      const progress = Math.min(1, distance / travel)
+      const index = Math.round(progress * (frames.count - 1))
+      const time = (index + 0.5) / frameRate
+      if (Math.abs(video!.currentTime - time) >= 0.5 / frameRate) {
+        video!.currentTime = time
+      } else if (video!.readyState >= 2) {
+        video!.dataset.frame = String(index)
       }
     }
 
-    motion.addEventListener('change', start)
-    data.addEventListener('change', start)
-    start()
+    function schedule() {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+
+    function showFrame() {
+      const distance = window.scrollY - top
+      if (!preferences.matches && distance > 1 && distance < height && video!.readyState >= 2) {
+        video!.dataset.frame = String(Math.min(frames.count - 1, Math.floor(video!.currentTime * frameRate)))
+      }
+      schedule()
+    }
+
+    function measure() {
+      const bounds = track!.getBoundingClientRect()
+      top = bounds.top + window.scrollY
+      height = bounds.height
+      travel = height - stage!.offsetHeight
+      schedule()
+    }
+
+    function configure() {
+      if (preferences.matches) {
+        delete video!.dataset.frame
+        video!.removeAttribute('src')
+        video!.load()
+      } else {
+        video!.src = source
+      }
+      measure()
+    }
+
+    const resize = new ResizeObserver(measure)
+    resize.observe(track)
+    resize.observe(stage)
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', measure, { passive: true })
+    document.addEventListener('visibilitychange', schedule)
+    video.addEventListener('loadedmetadata', schedule)
+    video.addEventListener('loadeddata', schedule)
+    video.addEventListener('seeked', showFrame)
+    preferences.addEventListener('change', configure)
+    configure()
+
     return () => {
-      cleanup?.()
-      motion.removeEventListener('change', start)
-      data.removeEventListener('change', start)
+      cancelAnimationFrame(raf)
+      resize.disconnect()
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', measure)
+      document.removeEventListener('visibilitychange', schedule)
+      video.removeEventListener('loadedmetadata', schedule)
+      video.removeEventListener('loadeddata', schedule)
+      video.removeEventListener('seeked', showFrame)
+      preferences.removeEventListener('change', configure)
+      video.removeAttribute('src')
+      video.load()
     }
   }, [])
 
-  return <div className="figma-hero-frames" ref={surface} aria-hidden="true" />
+  return <video className="figma-hero-frames" ref={surface} preload="auto" muted playsInline disablePictureInPicture aria-hidden="true" />
 }
-
-
-
-
 

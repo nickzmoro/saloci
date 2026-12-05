@@ -1295,8 +1295,7 @@ article[id] {
   pointer-events: none;
 }
 .figma-hero-poster,
-.figma-hero-frames,
-.figma-hero-frames img {
+.figma-hero-frames {
   position: absolute;
   inset: 0;
   display: block;
