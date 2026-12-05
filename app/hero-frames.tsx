@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import frames from './hero-frame-data.json'
 
 const source = '/figma-hero/forest-scroll-v1.mp4'
+const mobileSource = '/figma-hero/forest-mobile-v1.mp4'
 const frameRate = frames.count / frames.duration
 
 export function HeroFrames() {
@@ -16,6 +17,8 @@ export function HeroFrames() {
     if (!video || !track || !stage) return
 
     const preferences = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce)')
+    const mobile = matchMedia('(max-width: 800px)')
+    let visible = false
     let raf = 0
     let top = 0
     let height = 0
@@ -23,7 +26,7 @@ export function HeroFrames() {
 
     function update() {
       raf = 0
-      if (document.hidden || preferences.matches) return
+      if (document.hidden || preferences.matches || mobile.matches) return
 
       const distance = window.scrollY - top
       if (distance <= 1) {
@@ -48,7 +51,7 @@ export function HeroFrames() {
 
     function showFrame() {
       const distance = window.scrollY - top
-      if (!preferences.matches && distance > 1 && distance < height && video!.readyState >= 2) {
+      if (!preferences.matches && !mobile.matches && distance > 1 && distance < height && video!.readyState >= 2) {
         video!.dataset.frame = String(Math.min(frames.count - 1, Math.floor(video!.currentTime * frameRate)))
       }
       schedule()
@@ -62,35 +65,69 @@ export function HeroFrames() {
       schedule()
     }
 
-    function configure() {
-      if (preferences.matches) {
-        delete video!.dataset.frame
-        video!.removeAttribute('src')
-        video!.load()
+    function syncPlayback() {
+      if (!mobile.matches) {
+        schedule()
+        return
+      }
+
+      if (visible && !document.hidden && !preferences.matches) {
+        void video!.play().catch(() => {})
       } else {
-        video!.src = source
+        video!.pause()
+      }
+    }
+
+    function showPlayback() {
+      if (mobile.matches && !preferences.matches) video!.dataset.playing = ''
+    }
+
+    function configure() {
+      const element = video!
+      element.pause()
+      delete element.dataset.frame
+      delete element.dataset.playing
+      element.loop = mobile.matches
+      if (preferences.matches) {
+        element.removeAttribute('src')
+        element.load()
+      } else {
+        element.src = mobile.matches ? mobileSource : source
+        syncPlayback()
       }
       measure()
     }
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (mobile.matches) syncPlayback()
+    })
+    intersection.observe(stage)
 
     const resize = new ResizeObserver(measure)
     resize.observe(track)
     resize.observe(stage)
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', measure, { passive: true })
-    document.addEventListener('visibilitychange', schedule)
+    document.addEventListener('visibilitychange', syncPlayback)
     video.addEventListener('loadedmetadata', schedule)
     video.addEventListener('loadeddata', schedule)
     video.addEventListener('seeked', showFrame)
+    video.addEventListener('playing', showPlayback)
+    mobile.addEventListener('change', configure)
     preferences.addEventListener('change', configure)
     configure()
 
     return () => {
       cancelAnimationFrame(raf)
       resize.disconnect()
+      intersection.disconnect()
+      mobile.removeEventListener('change', configure)
+      video.removeEventListener('playing', showPlayback)
+      video.pause()
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', measure)
-      document.removeEventListener('visibilitychange', schedule)
+      document.removeEventListener('visibilitychange', syncPlayback)
       video.removeEventListener('loadedmetadata', schedule)
       video.removeEventListener('loadeddata', schedule)
       video.removeEventListener('seeked', showFrame)
@@ -102,4 +139,3 @@ export function HeroFrames() {
 
   return <video className="figma-hero-frames" ref={surface} preload="auto" muted playsInline disablePictureInPicture aria-hidden="true" />
 }
-

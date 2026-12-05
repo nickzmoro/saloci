@@ -1306,7 +1306,8 @@ article[id] {
 .figma-hero-frames {
   visibility: hidden;
 }
-.figma-hero-frames[data-frame] {
+.figma-hero-frames[data-frame],
+.figma-hero-frames[data-playing] {
   visibility: visible;
 }
 .figma-hero-mask {
@@ -1417,16 +1418,18 @@ article[id] {
 @media (max-width: 800px) {
   .figma-hero-track {
     --hero-height: max(100svh, 35rem);
-    --hero-travel: 82svh;
+    --hero-travel: 0px;
   }
   .figma-hero {
     --grid-inset: 6%;
+    position: relative;
   }
   .figma-hero-media {
     inset: 0;
   }
-  .figma-hero-poster {
-    object-position: center;
+  .figma-hero-poster,
+  .figma-hero-frames {
+    object-position: right center;
   }
   .figma-hero-topbar {
     top: 1.3rem;
@@ -1652,6 +1655,7 @@ article[id] {
 @media (max-width: 800px) {
   .site-header {
     --grid-inset: 6%;
+    position: relative;
     --header-offset: 1.3rem;
   }
   .site-header[data-floating="true"] {
