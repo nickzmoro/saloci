@@ -1,0 +1,14 @@
+.next*/
+out/
+node_modules/
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Local browser diagnostics
+/debug-faq.mjs
+/diagnostic-menu.mjs
+/serve-preview.cjs
+/verify-faq.mjs
+/verify-portfolio.mjs
+/verify-wide.mjs

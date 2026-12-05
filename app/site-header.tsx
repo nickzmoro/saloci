@@ -1,0 +1,103 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import StaggeredMenu from '../components/react-bits/StaggeredMenu'
+import { RollingLabel } from './ui/rolling-label'
+
+const navigation = [
+  { label: 'Serviços', href: '#servicos' },
+  { label: 'Projetos', href: '#projetos' },
+  { label: 'Sobre', href: '#sobre' },
+  { label: 'Contato', href: '#contato' },
+]
+
+export function SiteHeader() {
+  const header = useRef<HTMLElement>(null)
+  const brand = useRef<HTMLAnchorElement>(null)
+
+  useEffect(() => {
+    const element = header.current!
+    const logo = brand.current!
+    const hero = document.querySelector<HTMLElement>('[data-hero-track]')
+    const scene = hero?.querySelector<HTMLElement>('.figma-hero')
+    const surfaces = Array.from(document.querySelectorAll<HTMLElement>('main > section, .site-footer'))
+    if (!hero || !scene) return
+    let raf = 0
+
+    function update() {
+      raf = 0
+      const heroBounds = hero!.getBoundingClientRect()
+      const logoBounds = logo.getBoundingClientRect()
+      const probe = (logoBounds.top + logoBounds.bottom) / 2
+      const stageHeight = scene!.offsetHeight
+      const runway = heroBounds.height - stageHeight
+      const floating = runway > 1
+        ? heroBounds.bottom <= stageHeight + 1
+        : heroBounds.bottom <= probe
+
+      const surface = surfaces.find(section => {
+        const bounds = section.getBoundingClientRect()
+        return bounds.top <= probe && bounds.bottom > probe
+      })
+      const tone = surface?.matches('.scroll-scene, .light-section') ? 'light' : 'dark'
+      if (element.dataset.floating !== String(floating)) element.dataset.floating = String(floating)
+      if (element.dataset.tone !== tone) element.dataset.tone = tone
+    }
+
+    function schedule() {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+
+    const resize = new ResizeObserver(schedule)
+    resize.observe(hero)
+    resize.observe(document.documentElement)
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    element.addEventListener('transitionend', schedule)
+    update()
+
+    return () => {
+      cancelAnimationFrame(raf)
+      resize.disconnect()
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      element.removeEventListener('transitionend', schedule)
+    }
+  }, [])
+
+  return (
+    <header className="site-header" ref={header} data-floating="false" data-tone="dark">
+      <div className="figma-hero-topbar">
+        <a className="figma-hero-brand" href="#inicio" aria-label="Saloci — início" ref={brand}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="site-logo-light" src="/figma-hero/signature.png" width={1919} height={415} alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="site-logo-dark" src="/figma-hero/signature-dark.png" width={1919} height={415} alt="" />
+        </a>
+        <nav className="figma-hero-nav" aria-label="Navegação principal">
+          {navigation.map(({ label, href }) => (
+            <a className="rolling-label-trigger" href={href} aria-label={label} key={href}>
+              <RollingLabel>{label}</RollingLabel>
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div className="mobile-navigation">
+          <StaggeredMenu
+            isFixed
+            colors={['#3036b8', '#ccff33']}
+            items={navigation.map(({ label, href }) => ({ label, ariaLabel: label, link: href }))}
+            displaySocials={false}
+            displayItemNumbering={false}
+            changeMenuColorOnOpen={false}
+            accentColor="#3036b8"
+          />
+        </div>
+    </header>
+  )
+}
+
+
+
+
+

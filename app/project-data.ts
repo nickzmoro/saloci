@@ -1,0 +1,14 @@
+export const projects = [
+  { id: 'n2commerce', name: 'N2 Commerce', category: 'Landing page', description: 'Página para apresentar uma plataforma de lojas virtuais e receber visitantes vindos de campanhas.', highlights: 'Apresentação do produto · Caminho direto para começar', url: 'https://n2commercee.vercel.app/' },
+  { id: 'signal-ai', name: 'Signal AI', category: 'Sistema com IA', description: 'Plataforma de prospecção que transforma visitantes em oportunidades de negócio.', highlights: 'Qualificação de leads · Geração de pitches com IA', url: 'https://mapconnect-ai.nicolasmororuiz.workers.dev/' },
+  { id: 'hd-inox', name: 'HD Inox', category: 'Loja online', description: 'Loja própria de produtos em aço inox, com catálogo e gestão de vendas no mesmo lugar.', highlights: 'Painel administrativo · Pagamento integrado', url: 'https://hdinox.n2commerce.com.br' },
+  { id: 'markvora', name: 'Markvora', category: 'Landing page', description: 'Página que explica o serviço de gestão para empresas que vendem no Mercado Livre.', highlights: 'Demonstração do serviço · Captação de contatos', url: 'https://markvora.vercel.app/' },
+  { id: 'g-line', name: 'G-Line', category: 'Loja online', description: 'E-commerce de moda com experiência de compra e operação adaptadas à marca.', highlights: 'Busca com IA · Checkout integrado', url: 'https://gline.n2commerce.com.br' },
+  { id: 'maq-soft', name: 'Maq Soft', category: 'Cardápio digital', description: 'Cardápio que organiza os sabores da sorveteria e encaminha pedidos pelo WhatsApp.', highlights: 'Catálogo de sabores · Pedidos via WhatsApp', url: 'https://maq-soft.vercel.app/' },
+  { id: 'dolcci-b', name: 'Dolcci B', category: 'Link na bio', description: 'Página móvel com catálogo de doces e acesso direto aos pedidos pelo WhatsApp.', highlights: 'Catálogo de produtos · Navegação móvel', url: 'https://dolccib.netlify.app/' },
+  { id: 'ivan', name: 'Ivan Benevides', category: 'Link na bio', description: 'Página para apresentar o curso Do Físico ao Digital e reunir os canais de contato.', highlights: 'Apresentação do curso · Links de contato', url: 'https://dofisicoaodigital.vercel.app/' },
+  { id: 'zaion', name: 'Zaion Creative', category: 'SaaS de marketing', description: 'Plataforma para gerar peças com IA a partir da identidade da marca, organizar o calendário e publicar no Instagram. O projeto foi encerrado antes do lançamento comercial.', highlights: 'Escopo e arquitetura · Identidade visual e design system · Desenvolvimento em dupla' },
+  { id: 'crm-fidc', name: 'CRM para FIDC e Factoring', category: 'Sistema comercial com IA', description: 'Substituiu o controle de visitas em papel por uma carteira com histórico, agenda e alertas. O sistema está em uso na Valor Tecnologia de Ativos.', highlights: 'Sugestão de rotas · Relatórios em linguagem natural · Permissões por operação' },
+]
+
+export const projectImage = (id: string) => '/projetos/' + id + '.webp'
