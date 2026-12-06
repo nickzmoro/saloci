@@ -11,27 +11,27 @@ const TargetCursor = dynamic(() => import('../components/react-bits/TargetCursor
 const desktopMotion = '(min-width: 801px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
 const tiles = projects.map(({ id, name }) => ({ image: projectImage(id), title: name }))
 
-function useVisibleMotion() {
+function useVisibleMotion(query = desktopMotion, rootMargin = "120px") {
   const ref = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(false)
 
   useEffect(() => {
     const element = ref.current
     if (!element) return
-    const preference = matchMedia(desktopMotion)
+    const preference = matchMedia(query)
     let visible = false
     const sync = () => setActive(visible && preference.matches)
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
       sync()
-    }, { rootMargin: '120px' })
+    }, { rootMargin })
     observer.observe(element)
     preference.addEventListener('change', sync)
     return () => {
       observer.disconnect()
       preference.removeEventListener('change', sync)
     }
-  }, [])
+  }, [query, rootMargin])
 
   return { ref, active }
 }
@@ -59,12 +59,40 @@ export function SiteCursor() {
 }
 
 export function AboutWall() {
-  const { ref, active } = useVisibleMotion()
+  const { ref, active } = useVisibleMotion('(prefers-reduced-motion: no-preference)', '0px')
+  const [width, setWidth] = useState(0)
+
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+    const observer = new ResizeObserver(([entry]) => {
+      setWidth(Math.round(entry.contentRect.width))
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [ref])
+
+  const compact = width <= 800
+  const columns = compact ? 3 : 6
+  const gap = compact ? 8 : 16
+  const tileWidth = Math.ceil(width / columns * 1.1)
+
   return (
     <div className="about-wall" ref={ref} aria-hidden="true">
       {tiles.slice(0, 6).map(({ image }) => <img key={image} src={image} alt="" loading="lazy" />)}
-      {active && (
-        <DriftWall items={tiles} columns={6} tileWidth={280} tileHeight={175} tilt={-7} turn={-5} speed={14} parallax={0} />
+      {active && width > 0 && (
+        <DriftWall
+          items={tiles}
+          columns={columns}
+          tileWidth={tileWidth}
+          tileHeight={Math.round(tileWidth * .64)}
+          gap={gap}
+          tilt={compact ? -4 : -7}
+          turn={compact ? -3 : -5}
+          speed={14}
+          parallax={0}
+          pauseOnHover={!compact}
+        />
       )}
     </div>
   )

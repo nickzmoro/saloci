@@ -2057,12 +2057,29 @@ body:has([data-cursor-exempt]:hover) .saloci-target-cursor {
   width: auto;
   border-radius: 0.6rem 0.6rem 0 0;
 }
+.about-wall::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: clamp(4.5rem, 12vw, 8rem);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--blue) 0%,
+    var(--blue) 18%,
+    color-mix(in srgb, var(--blue) 82%, transparent) 40%,
+    color-mix(in srgb, var(--blue) 30%, transparent) 72%,
+    transparent 100%
+  );
+}
 .about-wall:has(> div) > img {
   visibility: hidden;
 }
-.about-wall > div {
-  --dw-tile-w: clamp(140px, 18.5vw, 600px) !important;
-  --dw-tile-h: clamp(96px, 11.8vw, 370px) !important;
+@media (max-width: 800px) {
+  .about-wall { height: clamp(13rem, 58vw, 20rem); }
+  .about-wall > img:nth-child(3) { display: block; }
+  .about-wall > div { pointer-events: none; }
 }
 .relight[data-relight="on"] {
   animation: relight 920ms linear both;
