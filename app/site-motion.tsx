@@ -1,20 +1,15 @@
 'use client'
 
-import { RollingLabel } from './ui/rolling-label'
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
 import { projects, projectImage } from './project-data'
-import { ArrowIcon } from './ui/arrow-icon'
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dialog'
 
-const FlexCarousel = dynamic(() => import('../components/react-bits/FlexCarousel'), { ssr: false })
 const DriftWall = dynamic(() => import('../components/react-bits/DriftWall'), { ssr: false })
 const TextLoop = dynamic(() => import('../components/react-bits/TextLoop'), { ssr: false })
 const TargetCursor = dynamic(() => import('../components/react-bits/TargetCursor'), { ssr: false })
 
 const desktopMotion = '(min-width: 801px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
-const slides = projects.map(({ id, name, category }) => ({ src: projectImage(id), title: name, subtitle: category }))
-const tiles = slides.map(({ src, title }) => ({ image: src, title }))
+const tiles = projects.map(({ id, name }) => ({ image: projectImage(id), title: name }))
 
 function useVisibleMotion() {
   const ref = useRef<HTMLDivElement>(null)
@@ -63,61 +58,6 @@ export function SiteCursor() {
   )
 }
 
-export function ProjectCarousel() {
-  const { ref, active } = useVisibleMotion()
-  const [selected, setSelected] = useState<number | null>(null)
-  const opener = useRef<HTMLElement | null>(null)
-  const project = selected === null ? undefined : projects[selected]
-
-  function openProject(index: number) {
-    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    setSelected(index)
-  }
-
-  return (
-    <div className="portfolio-preview" ref={ref}>
-      <div className="portfolio-preview-static" role="region" aria-label="Galeria de projetos">
-        {slides.map(({ src, title }, index) => (
-          <button className="rolling-label-trigger" type="button" key={src} onClick={() => openProject(index)} aria-label={'Ver detalhes de ' + title}>
-            <img src={src} alt="" loading="lazy" decoding="async" />
-            <span><RollingLabel>{title}</RollingLabel><ArrowIcon /></span>
-          </button>
-        ))}
-      </div>
-      {active && (
-        <FlexCarousel
-          items={slides}
-          preset="liquid"
-          fit="landscape"
-          cardHeight={0.73}
-          intro="none"
-          autoplay={false}
-          focusOnClick={false}
-          onSelect={openProject}
-        />
-      )}
-      <Dialog open={!!project} onOpenChange={(open) => { if (!open) setSelected(null) }}>
-        {project && (
-          <DialogContent
-            className="hero-dialog-content portfolio-dialog"
-            onCloseAutoFocus={(event) => {
-              event.preventDefault()
-              opener.current?.focus({ preventScroll: true })
-            }}
-          >
-            <img src={projectImage(project.id)} alt={'Prévia de ' + project.name} width={800} height={520} />
-            <p className="portfolio-category">{project.category}</p>
-            <DialogTitle>{project.name}</DialogTitle>
-            <DialogDescription>{project.description}</DialogDescription>
-            <p>{project.highlights}</p>
-            {project.url && <a className="section-link rolling-label-trigger" href={project.url}><RollingLabel>Abrir site</RollingLabel> <ArrowIcon /></a>}
-          </DialogContent>
-        )}
-      </Dialog>
-    </div>
-  )
-}
-
 export function AboutWall() {
   const { ref, active } = useVisibleMotion()
   return (
@@ -156,3 +96,53 @@ export function FooterLoop() {
   )
 }
 
+
+export function PortfolioBackground() {
+  const marker = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    const section = marker.current?.closest<HTMLElement>('.portfolio')
+    if (!section) return
+
+    const panels = [...section.querySelectorAll<HTMLElement>('.portfolio-panel')]
+    let raf = 0
+
+    function update() {
+      raf = 0
+      const probe = window.innerHeight * .42
+      const bounds = section!.getBoundingClientRect()
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return
+
+      const panel = panels.find(item => {
+        const rect = item.getBoundingClientRect()
+        return rect.top <= probe && rect.bottom > probe
+      })
+      const palette = panel?.dataset.palette ?? (bounds.bottom <= probe ? panels.at(-1)?.dataset.palette : undefined) ?? 'night'
+      if (section!.dataset.palette === palette) return
+
+      section!.dataset.palette = palette
+      section!.dataset.headerTone = palette === 'lime' || palette === 'ice' ? 'light' : 'dark'
+      window.dispatchEvent(new Event('saloci:portfolio-tone'))
+    }
+
+    function schedule() {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+
+    const resize = new ResizeObserver(schedule)
+    resize.observe(section)
+    resize.observe(document.documentElement)
+    window.addEventListener('resize', schedule)
+    window.addEventListener('scroll', schedule, { passive: true })
+    update()
+
+    return () => {
+      resize.disconnect()
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', schedule)
+      window.removeEventListener('scroll', schedule)
+    }
+  }, [])
+
+  return <span ref={marker} hidden />
+}

@@ -39,7 +39,7 @@ export function SiteHeader() {
         const bounds = section.getBoundingClientRect()
         return bounds.top <= probe && bounds.bottom > probe
       })
-      const tone = surface?.matches('.scroll-scene, .light-section') ? 'light' : 'dark'
+      const tone = surface?.matches('.scroll-scene, .light-section, [data-header-tone="light"]') ? 'light' : 'dark'
       if (element.dataset.floating !== String(floating)) element.dataset.floating = String(floating)
       if (element.dataset.tone !== tone) element.dataset.tone = tone
     }
@@ -53,6 +53,7 @@ export function SiteHeader() {
     resize.observe(document.documentElement)
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
+    window.addEventListener('saloci:portfolio-tone', schedule)
     element.addEventListener('transitionend', schedule)
     update()
 
@@ -61,6 +62,7 @@ export function SiteHeader() {
       resize.disconnect()
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
+      window.removeEventListener('saloci:portfolio-tone', schedule)
       element.removeEventListener('transitionend', schedule)
     }
   }, [])
