@@ -4,12 +4,13 @@ import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
 import { projects, projectImage } from './project-data'
 
-const DriftWall = dynamic(() => import('../components/react-bits/DriftWall'), { ssr: false })
 const TextLoop = dynamic(() => import('../components/react-bits/TextLoop'), { ssr: false })
 const TargetCursor = dynamic(() => import('../components/react-bits/TargetCursor'), { ssr: false })
 
 const desktopMotion = '(min-width: 801px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
-const tiles = projects.map(({ id, name }) => ({ image: projectImage(id), title: name }))
+const galleryColumns = Array.from({ length: 6 }, (_, index) =>
+  projects.filter((_, projectIndex) => projectIndex % 3 === index % 3),
+)
 
 function useVisibleMotion(query = desktopMotion, rootMargin = "120px") {
   const ref = useRef<HTMLDivElement>(null)
@@ -59,41 +60,23 @@ export function SiteCursor() {
 }
 
 export function AboutWall() {
-  const { ref, active } = useVisibleMotion('(prefers-reduced-motion: no-preference)', '0px')
-  const [width, setWidth] = useState(0)
-
-  useEffect(() => {
-    const element = ref.current
-    if (!element) return
-    const observer = new ResizeObserver(([entry]) => {
-      setWidth(Math.round(entry.contentRect.width))
-    })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [ref])
-
-  const compact = width <= 800
-  const columns = compact ? 3 : 6
-  const gap = compact ? 8 : 16
-  const tileWidth = Math.ceil(width / columns * 1.1)
+  const { ref, active } = useVisibleMotion('(prefers-reduced-motion: no-preference)', '150px')
 
   return (
-    <div className="about-wall" ref={ref} aria-hidden="true">
-      {tiles.slice(0, 6).map(({ image }) => <img key={image} src={image} alt="" loading="lazy" />)}
-      {active && width > 0 && (
-        <DriftWall
-          items={tiles}
-          columns={columns}
-          tileWidth={tileWidth}
-          tileHeight={Math.round(tileWidth * .64)}
-          gap={gap}
-          tilt={compact ? -4 : -7}
-          turn={compact ? -3 : -5}
-          speed={14}
-          parallax={0}
-          pauseOnHover={!compact}
-        />
-      )}
+    <div className="about-wall" ref={ref} data-moving={active || undefined} aria-hidden="true">
+      <div className="about-wall-grid">
+        {galleryColumns.map((column, index) => (
+          <div className="about-wall-track" key={index}>
+            {[0, 1].map(copy => (
+              <div className="about-wall-set" key={copy}>
+                {column.map(({ id }) => (
+                  <img key={id} src={projectImage(id)} alt="" width={400} height={256} loading="lazy" decoding="async" />
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
