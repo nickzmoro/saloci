@@ -135,7 +135,7 @@
 .about-wall-track:nth-child(3n) { animation-delay: -8s; }
 .about-wall-track:nth-child(3n + 2) { animation-delay: -16s; }
 .about-wall[data-moving] .about-wall-track { animation-play-state: running; }
-.about-wall-set img {
+.about-wall-card {
   display: block;
   width: 100%;
   height: auto;
@@ -151,9 +151,9 @@
   to { transform: translateY(-50%); }
 }
 @media (hover: hover) and (pointer: fine) {
-  .about-wall[data-moving]:has(.about-wall-set img:hover) .about-wall-track { animation-play-state: paused; }
+  .about-wall[data-moving]:has(.about-wall-card:hover) .about-wall-track { animation-play-state: paused; }
   .about-wall-track:hover { z-index: 1; }
-  .about-wall-set img:hover {
+  .about-wall-card:hover {
     position: relative;
     z-index: 1;
     opacity: 1;
@@ -168,6 +168,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .about-wall-track { animation: none; }
-  .about-wall-set img { transition: none; }
-  .about-wall-set img:hover { transform: none; }
+  .about-wall-card { transition: none; }
+  .about-wall-card:hover { transform: none; }
 }
