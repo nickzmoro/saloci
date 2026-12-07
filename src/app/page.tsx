@@ -1,3 +1,4 @@
+import { SiteOpening } from '@/components/motion/site-opening'
 import { ScrollReveals } from '@/components/motion/scroll-reveals'
 import { FloatingWhatsApp } from '@/components/ui/floating-whatsapp'
 import { RollingLabel } from '@/components/ui/rolling-label'
@@ -22,6 +23,7 @@ export default function Home() {
   return (
     <div className="landing" id="inicio">
       <JsonLd />
+      <SiteOpening />
       <a className="skip-content rolling-label-trigger" href="#conteudo"><RollingLabel>Ir para o conteúdo</RollingLabel></a>
       <SiteHeader />
       <main id="conteudo">

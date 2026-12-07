@@ -1,0 +1,12 @@
+/* Let the page through even if the JavaScript bundle never starts. */
+.site-opening {
+  animation: opening-fallback 4s steps(1, end) forwards;
+}
+
+.site-opening[hidden] {
+  display: none;
+}
+
+@keyframes opening-fallback {
+  to { visibility: hidden; }
+}
