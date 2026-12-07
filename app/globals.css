@@ -2618,6 +2618,12 @@ a.footer-social:hover {
     grid-template-areas: "copy" "image";
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
+    gap: 2rem;
+    padding-block: 3.5rem 4.25rem;
+  }
+  .portfolio-panel + .portfolio-panel .portfolio-panel-inner {
+    border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    padding-top: 4.25rem;
   }
 }
 
