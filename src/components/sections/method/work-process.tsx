@@ -17,10 +17,10 @@ export function WorkProcess() {
   return (
     <section className="work-process light-section" id="processo" aria-labelledby="process-title">
       <div className="work-process-inner">
-        <h2 id="process-title">Como trabalhamos</h2>
+        <h2 data-scroll-reveal id="process-title">Como trabalhamos</h2>
         <ol className="work-process-steps grid [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:clamp(1.3rem,_4vw,_4rem)] m-0 p-0 list-none">
           {steps.map(({ title, description }, index) => (
-            <li key={title} className="border-t border-[#11132f35] pt-[1.2rem]">
+            <li data-scroll-reveal key={title} className="border-t border-[#11132f35] pt-[1.2rem]">
               <span className="work-process-number block text-[var(--blue)] [letter-spacing:0.12em] [font-weight:650]" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <h3>{title}</h3>
               <p className="text-[#3b4064]">{description}</p>

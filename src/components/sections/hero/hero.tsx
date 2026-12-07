@@ -13,9 +13,9 @@ export function Hero() {
         </div>
         <div className="hero-scene-mask absolute [inset:72.8515625%_0_0] pointer-events-none" aria-hidden="true" />
         <div className="hero-scene-content absolute [top:calc(235_*_var(--design-unit))] [left:var(--grid-inset)] [right:var(--grid-inset)]">
-          <h1 id="hero-title"><span>Seu primeiro site.</span>{' '}<span>Seu sistema funcionando.</span></h1>
-          <p>A Saloci cria sites e sistemas para pequenos negócios e oferece suporte técnico para manter seu atendimento funcionando.</p>
-          <ContactLink topic="Site" className="primary-cta rolling-label-trigger" data-cursor-exempt aria-label="Criar ou melhorar meu site">
+          <h1 data-intro-reveal id="hero-title"><span>Seu primeiro site.</span>{' '}<span>Seu sistema funcionando.</span></h1>
+          <p data-intro-reveal>A Saloci cria sites e sistemas para pequenos negócios e oferece suporte técnico para manter seu atendimento funcionando.</p>
+          <ContactLink data-intro-reveal topic="Site" className="primary-cta rolling-label-trigger" data-cursor-exempt aria-label="Criar ou melhorar meu site">
             <span className="primary-cta-face">
               <RollingLabel>Criar ou melhorar meu site</RollingLabel>
               {/* eslint-disable-next-line @next/next/no-img-element */}

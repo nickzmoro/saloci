@@ -1,3 +1,4 @@
+import { ScrollReveals } from '@/components/motion/scroll-reveals'
 import { FloatingWhatsApp } from '@/components/ui/floating-whatsapp'
 import { RollingLabel } from '@/components/ui/rolling-label'
 import { Hero } from '@/components/sections/hero/hero'
@@ -33,6 +34,7 @@ export default function Home() {
 
         <Questions />
         <Contact />
+        <ScrollReveals />
       </main>
       <SiteFooter />
       <FloatingWhatsApp />

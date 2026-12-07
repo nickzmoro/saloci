@@ -31,10 +31,10 @@ export function Services() {
   return (
     <section className="services light-section" id="servicos" aria-labelledby="services-title">
       <div className="section-shell">
-        <h2 className="section-heading" id="services-title">O que a Saloci <em>faz.</em></h2>
+        <h2 data-scroll-reveal className="section-heading" id="services-title">O que a Saloci <em>faz.</em></h2>
         <div className="service-list grid [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:clamp(1.45rem,_4vw,_4.5rem)] [margin-top:clamp(2.5rem,_7vw,_5.8rem)]">
           {services.map(({ id, name, description, action, topic }) => (
-            <article className="service [padding-top:1.45rem] flex flex-col [align-items:flex-start]" id={id} key={id}>
+            <article data-scroll-reveal className="service [padding-top:1.45rem] flex flex-col [align-items:flex-start]" id={id} key={id}>
               <img className="service-brand-icon block [margin-bottom:0.8rem]" src={`/icones/${id}.svg`} width={44} height={44} alt="" loading="lazy" /><h3>{name}</h3>
               <p>{description}</p>
               <ContactLink topic={topic} className="section-link rolling-label-trigger"><RollingLabel>{action}</RollingLabel><ArrowIcon /></ContactLink>

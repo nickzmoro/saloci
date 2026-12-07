@@ -41,11 +41,11 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="saloci-footer">
         <div className="footer-lead">
-          <p>
+          <p data-scroll-reveal>
             A <strong>Saloci</strong> cria sites e sistemas para pequenos
             negócios e ajuda a manter a operação funcionando.
           </p>
-          <nav className="footer-nav" aria-labelledby="footer-links">
+          <nav data-scroll-reveal className="footer-nav" aria-labelledby="footer-links">
             <h2 id="footer-links">
               <img
                 src="/footer-images/quick-line.svg"
@@ -68,6 +68,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-actions">
           <a
+            data-scroll-reveal
             className="primary-cta footer-cta rolling-label-trigger"
             data-cursor-exempt
             href="#contato"
@@ -83,7 +84,7 @@ export function SiteFooter() {
               />
             </span>
           </a>
-          <ul className="footer-socials flex flex-wrap [gap:clamp(0.55rem,_0.73vw,_0.875rem)] m-0 p-0 list-none" aria-label="Canais da Saloci">
+          <ul data-scroll-reveal className="footer-socials flex flex-wrap [gap:clamp(0.55rem,_0.73vw,_0.875rem)] m-0 p-0 list-none" aria-label="Canais da Saloci">
             {channels.map(({ id, label, url, size }) => {
               const className = "footer-social footer-social-" + id;
               const icon = (
@@ -115,6 +116,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div
+          data-scroll-reveal
           className="footer-signature relative w-full [margin-top:clamp(3rem,_6.35vw,_7.65rem)]"
           role="img"
           aria-label="Saloci — Web design e tecnologia"
@@ -141,7 +143,7 @@ export function SiteFooter() {
             alt=""
           />
         </div>
-        <div className="footer-bottom">
+        <div data-scroll-reveal className="footer-bottom">
           <small>
             <strong>© 2026 Saloci.</strong> Todos os direitos reservados.
           </small>

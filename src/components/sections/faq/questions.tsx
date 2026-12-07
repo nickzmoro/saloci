@@ -19,12 +19,12 @@ export function Questions() {
       <div className="questions-inner">
         <div className="questions-sidebar">
           <div className="questions-intro">
-            <h2 id="questions-title">Dúvidas <em>frequentes.</em></h2>
-            <p>Sobre criar, melhorar e manter seu site ou sistema.</p>
+            <h2 data-scroll-reveal id="questions-title">Dúvidas <em>frequentes.</em></h2>
+            <p data-scroll-reveal>Sobre criar, melhorar e manter seu site ou sistema.</p>
           </div>
           <div className="questions-contact [margin-top:1.65rem] flex flex-wrap items-center [gap:0.85rem_1.1rem]">
             <p>Ainda tem alguma dúvida?</p>
-            <a className="primary-cta questions-cta rolling-label-trigger" data-cursor-exempt href="#contato">
+            <a data-scroll-reveal className="primary-cta questions-cta rolling-label-trigger" data-cursor-exempt href="#contato">
               <span className="primary-cta-face">
                 <RollingLabel>Fale com a Saloci</RollingLabel>
                 <img className="primary-cta-arrow" src="/hero/arrow.svg" width={20} height={20} alt="" />
@@ -35,7 +35,7 @@ export function Questions() {
         <div className="questions-content">
           <div className="questions-list grid [gap:0.7rem]">
             {questions.map(([question, answer]) => (
-              <details key={question} className="question" name="saloci-faq">
+              <details data-scroll-reveal key={question} className="question" name="saloci-faq">
                 <summary className="rolling-label-trigger">
                   <RollingLabel>{question}</RollingLabel>
                   <svg className="question-icon flex-none [color:var(--lime)]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">

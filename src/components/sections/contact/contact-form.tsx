@@ -69,11 +69,11 @@ export function ContactForm({ countries }: { countries: { code: CountryCode; lab
       <div className="section-shell contact-layout">
         <div>
           <p className="section-label">Contato</p>
-          <h2 className="section-heading" id="contact-title">Conte o que <em>você precisa.</em></h2>
-          <p className="section-description">Prepare uma mensagem com o que você quer criar, melhorar ou corrigir.</p>
+          <h2 data-scroll-reveal className="section-heading" id="contact-title">Conte o que <em>você precisa.</em></h2>
+          <p data-scroll-reveal className="section-description">Prepare uma mensagem com o que você quer criar, melhorar ou corrigir.</p>
         </div>
         <form className="contact-form" onSubmit={prepare}>
-          <header className="contact-form-heading [padding-bottom:1.1rem]">
+          <header data-scroll-reveal className="contact-form-heading [padding-bottom:1.1rem]">
             <h3>Prepare sua mensagem</h3>
             <p>Conte um pouco sobre o que você tem em mente.</p>
           </header>
@@ -114,7 +114,7 @@ export function ContactForm({ countries }: { countries: { code: CountryCode; lab
             <textarea id="contact-description" name="description" rows={5} required maxLength={1500} placeholder="Ex.: quero criar um site para mostrar meus serviços e receber pedidos de orçamento." />
           </div>
           <div className="contact-form-actions flex flex-wrap items-center [gap:1rem_1.15rem] [padding-top:1rem]">
-            <button className="primary-cta contact-submit rolling-label-trigger" data-cursor-exempt type="submit" disabled={pending}>
+            <button data-scroll-reveal className="primary-cta contact-submit rolling-label-trigger" data-cursor-exempt type="submit" disabled={pending}>
               <span className="primary-cta-face">
                 <RollingLabel>Abrir WhatsApp</RollingLabel><ArrowIcon />
               </span>

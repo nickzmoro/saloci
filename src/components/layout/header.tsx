@@ -87,13 +87,13 @@ export function SiteHeader() {
   return (
     <header className="site-header" ref={header} data-floating="false" data-tone="dark">
       <div className="header-bar">
-        <a className="header-brand flex-none" href="#inicio" aria-label="Saloci — início" ref={brand}>
+        <a data-intro-reveal className="header-brand flex-none" href="#inicio" aria-label="Saloci — início" ref={brand}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="site-logo-light" src="/hero/signature.png" width={1919} height={415} alt="" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="site-logo-dark invisible" src="/hero/signature-dark.png" width={1919} height={415} alt="" />
         </a>
-        <nav className="header-nav" aria-label="Navegação principal">
+        <nav data-intro-reveal className="header-nav" aria-label="Navegação principal">
           {navigation.map(({ label, href }) => (
             <a className="rolling-label-trigger" href={href} aria-label={label} key={href}>
               <RollingLabel>{label}</RollingLabel>

@@ -32,8 +32,8 @@ export function ProjectExamples() {
     <section className="portfolio" id="projetos" aria-labelledby="projects-title" data-palette="night">
       <PortfolioBackground />
       <div className="section-shell portfolio-intro [padding-block:clamp(4rem,_9vw,_8rem)]">
-        <h2 className="section-heading" id="projects-title">Projetos <em>selecionados.</em></h2>
-        <p className="section-description">De vitrines digitais a sistemas que organizam a operação comercial.</p>
+        <h2 data-scroll-reveal className="section-heading" id="projects-title">Projetos <em>selecionados.</em></h2>
+        <p data-scroll-reveal className="section-description">De vitrines digitais a sistemas que organizam a operação comercial.</p>
       </div>
       {featuredProjects.map(({ id, name, category, description, highlights, service, objective, url, height }, index) => {
         const palette = palettes[index % palettes.length]
@@ -51,9 +51,9 @@ export function ProjectExamples() {
             <div className="section-shell portfolio-panel-inner">
               <div className="portfolio-panel-copy [grid-area:copy] [min-width:0]">
                 <p className="portfolio-panel-category [margin:0_0_1rem] uppercase [letter-spacing:0.12em]">{category}</p>
-                <h3 id={id + '-title'}>{name}</h3>
-                <p>{description}</p>
-                <ul className="portfolio-panel-highlights grid [gap:0.7rem] [margin:1.4rem_0_0] [padding:1.15rem_0_0] list-none [border-top:1px_solid_color-mix(in_srgb,_currentColor_26%,_transparent)] [font-size:clamp(1rem,_1.15vw,_1.125rem)]">
+                <h3 data-scroll-reveal id={id + '-title'}>{name}</h3>
+                <p data-scroll-reveal>{description}</p>
+                <ul data-scroll-reveal className="portfolio-panel-highlights grid [gap:0.7rem] [margin:1.4rem_0_0] [padding:1.15rem_0_0] list-none [border-top:1px_solid_color-mix(in_srgb,_currentColor_26%,_transparent)] [font-size:clamp(1rem,_1.15vw,_1.125rem)]">
                   {highlights.split(' · ').map(detail => <li key={detail}>{detail}</li>)}
                 </ul>
                 {service && objective && (
@@ -63,7 +63,7 @@ export function ProjectExamples() {
                   </dl>
                 )}
                 {url ? (
-                  <a className="section-link portfolio-panel-link rolling-label-trigger" href={url}>
+                  <a data-scroll-reveal className="section-link portfolio-panel-link rolling-label-trigger" href={url}>
                     <RollingLabel>Abrir projeto</RollingLabel><ArrowIcon /><span className="sr-only"> {name}</span>
                   </a>
                 ) : (
