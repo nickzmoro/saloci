@@ -1,10 +1,8 @@
 .work-process {
   border-top: 1px solid #f1f4ff24;
-  background: linear-gradient(150deg, #101232 10%, #151948 72%, #1c2155);
 }
 .work-process-inner {
   width: min(100%, 100rem);
-  min-height: 75svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -19,12 +17,7 @@
   letter-spacing: -0.071em;
   margin: 0 0 clamp(2rem, 6.5vw, 5.4rem);
 }
-.work-process-steps li {
-  border-top: 1px solid #f1f4ff45;
-  padding-top: 1.2rem;
-}
 .work-process-number {
-  color: var(--lime);
   font-size: 0.83rem;
   font-family: "Space Grotesk";
 }
@@ -38,7 +31,6 @@
   text-wrap: balance;
 }
 .work-process-steps p {
-  color: #d4d8f0;
   max-width: 25rem;
   line-height: 1.65;
   margin: 0;
@@ -49,6 +41,8 @@
     gap: 1.75rem;
   }
 }
-.work-process-inner {
-  min-height: 0;
+@media (max-width: 800px) {
+  .work-process-inner {
+    padding-inline: var(--mobile-page-inset);
+  }
 }

@@ -418,26 +418,21 @@ article[id] {
     --mobile-page-inset: clamp(12px, 3.5vw, 20px);
   }
   .section-shell,
-  .questions-inner,
-  .work-process-inner {
+  .questions-inner {
     padding-inline: var(--mobile-page-inset);
   }
 }
 
-.services.light-section,
-.work-process.light-section {
+.services.light-section {
   background: var(--white);
 }
-.services .service,
-.work-process-steps li {
+.services .service {
   border-color: #11132f35;
 }
-.services .service p,
-.work-process-steps p {
+.services .service p {
   color: #3b4064;
 }
-.services .section-link,
-.work-process-number {
+.services .section-link {
   color: var(--blue);
 }
 .footer-loop,
