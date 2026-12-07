@@ -1,4 +1,4 @@
-import { salociEmail, salociWhatsApp } from './contact-data'
+import { salociEmail, salociInstagram, salociLinkedIn, salociWhatsApp } from './contact-data'
 import { RollingLabel } from "./ui/rolling-label";
 
 const links = [
@@ -19,21 +19,19 @@ const channels = [
   {
     id: "instagram",
     label: "Instagram",
-    url: process.env.NEXT_PUBLIC_SALOCI_INSTAGRAM_URL,
+    url: salociInstagram,
     size: 20,
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    url: process.env.NEXT_PUBLIC_SALOCI_LINKEDIN_URL,
+    url: salociLinkedIn,
     size: 20,
   },
   {
     id: "mail",
     label: "E-mail",
-    url: process.env.NEXT_PUBLIC_SALOCI_EMAIL
-      ? "mailto:" + process.env.NEXT_PUBLIC_SALOCI_EMAIL
-      : undefined,
+    url: "mailto:" + (process.env.NEXT_PUBLIC_SALOCI_EMAIL || salociEmail),
     size: 20,
   },
 ];
