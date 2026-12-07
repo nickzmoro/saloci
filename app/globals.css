@@ -1420,7 +1420,7 @@ article[id] {
     --hero-travel: 0px;
   }
   .figma-hero {
-    --grid-inset: 6%;
+    --grid-inset: var(--mobile-page-inset);
     position: relative;
   }
   .figma-hero-media {
@@ -1666,8 +1666,16 @@ article[id] {
   scroll-margin-top: 4.8rem;
 }
 @media (max-width: 800px) {
+  .landing {
+    --mobile-page-inset: clamp(12px, 3.5vw, 20px);
+  }
+  .section-shell,
+  .questions-inner,
+  .work-process-inner {
+    padding-inline: var(--mobile-page-inset);
+  }
   .site-header {
-    --grid-inset: 6%;
+    --grid-inset: var(--mobile-page-inset);
     --header-offset: 1.3rem;
     --mobile-header-control-size: 2.75rem;
     position: fixed;
@@ -1852,7 +1860,7 @@ article[id] {
     z-index: 9;
   }
   .site-header .mobile-navigation .staggered-menu-header {
-    padding: var(--header-offset) clamp(1.25rem, 5.3vw, 5.5rem) 0;
+    padding: var(--header-offset) var(--grid-inset) 0;
     justify-content: flex-end;
   }
   .site-header .mobile-navigation .sm-toggle {
@@ -1884,6 +1892,7 @@ article[id] {
   .mobile-navigation .sm-scope .staggered-menu-panel {
     background: var(--white);
     padding-top: 7rem;
+    padding-inline: var(--mobile-page-inset);
   }
   .mobile-navigation .sm-scope .sm-panel-item {
     font:
@@ -2299,7 +2308,7 @@ a.footer-social:hover {
 }
 @media (max-width: 800px) {
   .saloci-footer {
-    width: min(88%, 38rem);
+    width: min(calc(100% - 2 * var(--mobile-page-inset)), 38rem);
     padding-top: 4rem;
   }
   .footer-lead {
