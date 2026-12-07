@@ -100,14 +100,18 @@
 .site-header[data-floating="true"] .header-bar {
   align-items: center;
 }
-.site-header[data-floating="true"] .header-nav {
-  gap: clamp(0.75rem, 2vw, 1.8rem);
-  padding: 0.66rem 1.05rem;
-  border: 1px solid #ffffff24;
-  border-radius: 999px;
-  background: #13152d96;
-  backdrop-filter: blur(16px);
-  box-shadow: none;
+@media (width > 800px) {
+  .site-header[data-floating="true"] .header-nav {
+    gap: clamp(1rem, 2.2vw, 2rem);
+  }
+
+  .site-header[data-floating="true"][data-tone="light"] .header-nav a {
+    color: var(--night);
+  }
+
+  .site-header[data-floating="true"][data-tone="light"] .header-nav a:is(:hover, :focus-visible) {
+    color: var(--blue);
+  }
 }
 @media (max-width: 800px) {
   .site-header {
