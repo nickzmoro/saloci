@@ -1,0 +1,476 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("/open-sans.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --night: #11132f;
+  --blue: #3036b8;
+  --lime: #ccff33;
+  --white: #f1f4ff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--white);
+  font-family: "Open Sans", system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+html {
+  scroll-behavior: smooth;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 5px;
+}
+.landing {
+  min-height: 100svh;
+  background:
+    radial-gradient(
+      ellipse at 77% 52%,
+      #222676 0%,
+      #171941 34%,
+      transparent 66%
+    ),
+    linear-gradient(118deg, #0b0d22, var(--night) 66%, #141736);
+}
+.header-logo {
+  display: block;
+  width: clamp(8.5rem, 12vw, 12.2rem);
+  height: auto;
+}
+.topbar-nav,
+.site-footer nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(0.85rem, 2.35vw, 2.1rem);
+}
+.topbar-nav a,
+.site-footer nav a {
+  color: #e1e5fa;
+  text-decoration: none;
+  font-size: 0.84rem;
+}
+.topbar-nav a:hover,
+.site-footer nav a:hover {
+  color: var(--lime);
+}
+.topbar-nav a:focus-visible,
+.site-footer a:focus-visible,
+.section-link:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 5px;
+}
+.skip-content {
+  position: fixed;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.65rem 1rem;
+  z-index: 40;
+  background: var(--lime);
+  color: var(--night);
+  transform: translateY(-200%);
+}
+.skip-content:focus {
+  transform: none;
+}
+section[id],
+article[id] {
+  scroll-margin-top: 1.15rem;
+}
+.light-section {
+  color-scheme: light;
+  color: var(--night);
+  background: var(--white);
+}
+.light-section a:focus-visible {
+  outline-color: var(--blue);
+}
+.section-shell {
+  width: min(100%, 100rem);
+  margin-inline: auto;
+  padding: clamp(4.2rem, 10vh, 8rem) clamp(1.25rem, 5.3vw, 5.5rem);
+}
+.section-heading {
+  margin: 0;
+  font:
+    650 clamp(3rem, 6.1vw, 6.35rem)/0.94 "Space Grotesk",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.072em;
+  text-wrap: balance;
+}
+.section-heading em {
+  color: var(--lime);
+  font-style: normal;
+}
+.light-section .section-heading em {
+  color: var(--blue);
+}
+.section-description {
+  margin: 1.2rem 0 0;
+  max-width: 36rem;
+  color: #3b4064;
+  font-size: clamp(0.98rem, 1.3vw, 1.15rem);
+  line-height: 1.65;
+}
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--lime);
+  font-family: "Space Grotesk";
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+.section-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.27em;
+}
+.service h3,
+.project h3 {
+  margin: 0;
+  font:
+    620 clamp(1.6rem, 3vw, 3.1rem)/1 "Space Grotesk",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.about-layout,
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 8rem);
+}
+.section-label {
+  margin: 0 0 1.2rem;
+  color: var(--blue);
+  font-size: 0.9rem;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-family: "Space Grotesk";
+  text-transform: uppercase;
+}
+.contact-form button,
+.hero-dialog-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-self: start;
+  margin-top: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  border-radius: 0.44rem;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+@media (max-width: 760px) {
+  .service-list,
+  .project-grid,
+  .about-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A light signal travels along the lower edge and arrives at the arrow. */
+:where(.signal-button) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --signal-ink: var(--lime);
+  --signal-core: #f6ffbf;
+  --signal-halo: #ccff3377;
+  --signal-circuit: #ccff3385;
+  --signal-active: 0;
+  --signal-run: none;
+  --signal-answer: none;
+}
+.signal-button::before,
+.signal-button::after {
+  content: "";
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 2px;
+  height: 7px;
+  pointer-events: none;
+}
+.signal-button::before {
+  background: repeating-linear-gradient(
+      90deg,
+      var(--signal-circuit) 0 2px,
+      transparent 2px 8px
+    )
+    center / 100% 1px no-repeat;
+  opacity: calc(var(--signal-active) * 0.63);
+  transition: opacity 0.22s ease;
+}
+.signal-button::after {
+  background:
+    radial-gradient(
+      circle at calc(100% - 4px) 50%,
+      var(--signal-core) 0 1.1px,
+      var(--signal-ink) 1.3px 2.2px,
+      transparent 3.8px
+    ),
+    linear-gradient(
+        90deg,
+        transparent 78%,
+        var(--signal-halo) 92%,
+        var(--signal-ink) calc(100% - 4px),
+        transparent 100%
+      )
+      center / 100% 1px no-repeat;
+  transform: translateX(-105%);
+  opacity: 0;
+  animation: var(--signal-run) 0.72s cubic-bezier(0.27, 0.14, 0.16, 1) both;
+}
+.signal-arrow {
+  display: inline-block;
+  position: relative;
+  transform-origin: 50% 60%;
+  animation: var(--signal-answer) 0.4s 0.46s ease-out both;
+}
+.signal-button:focus-visible {
+  --signal-active: 1;
+  --signal-run: signal-transmit;
+  --signal-answer: signal-arrow-light;
+}
+@media (hover: hover) {
+  .signal-button:hover {
+    --signal-active: 1;
+    --signal-run: signal-transmit;
+    --signal-answer: signal-arrow-light;
+  }
+}
+@keyframes signal-transmit {
+  0% {
+    transform: translateX(-102%);
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  82% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0.72;
+  }
+}
+@keyframes signal-arrow-light {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    color: var(--signal-ink);
+    transform: translate3d(3px, -3px, 0);
+    text-shadow: 0 0 8px var(--signal-halo);
+  }
+  100% {
+    color: var(--signal-ink);
+    transform: translate3d(1px, -1px, 0);
+    text-shadow: 0 0 5px var(--signal-halo);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal-button::before,
+  .signal-button::after,
+  .signal-arrow {
+    animation: none;
+    transition: none;
+  }
+  .signal-button::after {
+    opacity: var(--signal-active);
+    transform: none;
+  }
+}
+
+/* Figma 1:10 is laid out at 1920 × 1024. Keep its proportions on wide screens. */
+.header-brand:focus-visible,
+.header-nav a:focus-visible,
+.primary-cta:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 5px;
+}
+.primary-cta {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  justify-content: center;
+  align-items: center;
+  margin-top: calc(50 * var(--design-unit));
+  min-height: max(44px, calc(62 * var(--design-unit)));
+  border-radius: calc(5 * var(--design-unit));
+  color: var(--night);
+  text-decoration: none;
+  text-transform: uppercase;
+  font:
+    700 clamp(.93rem, calc(20 * var(--design-unit)), 1.25rem)/1.2 "Space Grotesk",
+    system-ui,
+    sans-serif;
+  letter-spacing: calc(-1 * var(--design-unit));
+}
+.primary-cta-face > :is(.primary-cta-arrow, .brand-arrow) {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+@media (max-width: 800px) {
+  .primary-cta {
+    margin-top: 1.5rem;
+    min-height: 3rem;
+    font-size: 0.93rem;
+    letter-spacing: -0.04em;
+    border-radius: 0.26rem;
+  }
+}
+
+/* Two clipped rows roll vertically, with the letters nearest the center leading. */
+
+.primary-cta-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .72em;
+  min-height: inherit;
+  width: 100%;
+  border-radius: inherit;
+  padding: .65em 1.1em;
+  background: var(--lime);
+  box-shadow: calc(6.24 * var(--design-unit)) calc(6 * var(--design-unit)) 0
+    #475813;
+  transform-origin: 50% 70%;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+.primary-cta:focus-visible .primary-cta-face {
+  background: #d9ff66;
+  transform: perspective(680px) translate3d(0, -3px, 0) rotateX(11deg)
+    rotateY(-4deg);
+  box-shadow:
+    calc(8 * var(--design-unit)) calc(12 * var(--design-unit)) 0 #475813,
+    0 16px 24px #0006;
+}
+@media (hover: hover) {
+  .primary-cta:hover .primary-cta-face {
+    background: #d9ff66;
+    transform: perspective(680px) translate3d(0, -3px, 0) rotateX(11deg)
+      rotateY(-4deg);
+    box-shadow:
+      calc(8 * var(--design-unit)) calc(12 * var(--design-unit)) 0 #475813,
+      0 16px 24px #0006;
+  }
+}
+.primary-cta:active .primary-cta-face {
+  transform: translate3d(3px, 4px, 0);
+  box-shadow: 2px 2px 0 #475813;
+}
+@media (max-width: 800px) {
+  .primary-cta-face {
+
+    box-shadow: 4px 4px 0 #475813;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary-cta .primary-cta-face {
+    transition: none;
+  }
+  .primary-cta:is(:hover, :focus-visible, :active) .primary-cta-face {
+    transform: none;
+  }
+}
+#conteudo > section[id] {
+  scroll-margin-top: 0;
+}
+#conteudo article[id] {
+  scroll-margin-top: 4.8rem;
+}
+@media (max-width: 800px) {
+  .landing {
+    --mobile-page-inset: clamp(12px, 3.5vw, 20px);
+  }
+  .section-shell,
+  .questions-inner,
+  .work-process-inner {
+    padding-inline: var(--mobile-page-inset);
+  }
+}
+
+.services.light-section,
+.work-process.light-section {
+  background: var(--white);
+}
+.services .service,
+.work-process-steps li {
+  border-color: #11132f35;
+}
+.services .service p,
+.work-process-steps p {
+  color: #3b4064;
+}
+.services .section-link,
+.work-process-number {
+  color: var(--blue);
+}
+.footer-loop,
+.mobile-navigation {
+  display: none;
+}
+
+
+.brand-arrow {
+  flex: none;
+  display: inline-block;
+}
+.brand-arrow-up {
+  rotate: -45deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(::details-content) and (interpolate-size: allow-keywords) {
+    .question::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      content-visibility: hidden;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease,
+        content-visibility 0.32s allow-discrete;
+    }
+    .question[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+      content-visibility: visible;
+    }
+  }
+}

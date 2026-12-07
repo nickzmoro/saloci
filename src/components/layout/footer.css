@@ -1,0 +1,220 @@
+.site-footer {
+  background: #090b20;
+}
+.footer-inner {
+  width: min(100%, 100rem);
+  margin-inline: auto;
+  padding: clamp(2.3rem, 5vh, 4rem) clamp(1.25rem, 5.3vw, 5.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.6rem 2.4rem;
+}
+@media (max-width: 760px) {
+  .footer-inner nav {
+    order: 2;
+    width: 100%;
+  }
+}
+.saloci-footer {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.3rem);
+}
+.footer-lead,
+.footer-actions,
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem 2rem;
+  flex-wrap: wrap;
+}
+.footer-lead p {
+  max-width: 28rem;
+  color: #e1e5fa;
+}
+.footer-wordmark {
+  width: 100%;
+  height: auto;
+  opacity: 0.9;
+}
+.footer-bottom {
+  border-top: 1px solid #f1f4ff35;
+  padding-top: 1.2rem;
+}
+@media (min-width: 801px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .footer-loop {
+    display: block;
+    height: 2.3rem;
+    overflow: hidden;
+  }
+}
+
+.site-footer {
+  background:
+    linear-gradient(to bottom, var(--night) 30%, transparent 57%),
+    url("/footer-images/gradient.webp") center bottom / 100% 74% no-repeat,
+    var(--night);
+}
+.saloci-footer {
+  --design-unit: clamp(0.78px, calc(100vw / 1920), 1px);
+  width: min(74%, 1420px);
+  margin-inline: auto;
+  padding-block: clamp(5.5rem, 8.6vw, 10.3125rem)
+    clamp(1.65rem, 2.85vw, 3.45rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.footer-lead {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+.footer-lead p {
+  max-width: 37.45rem;
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(1rem, 1.04vw, 1.25rem);
+  line-height: 1.5;
+}
+.site-footer .footer-nav {
+  display: grid;
+  justify-items: end;
+  gap: 1rem;
+  flex: none;
+}
+.footer-nav h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font:
+    700 0.95rem/1.2 "Space Grotesk",
+    system-ui,
+    sans-serif;
+  color: #f1f4ffbf;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.footer-nav ul {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  column-gap: clamp(1rem, 1.8vw, 2.15rem);
+  row-gap: 0.65rem;
+  text-align: right;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-nav li:nth-child(4) {
+  grid-column: 2;
+}
+.site-footer .footer-nav a {
+  font-size: clamp(0.95rem, 1.04vw, 1.25rem);
+  color: var(--white);
+}
+.site-footer .footer-nav a:hover {
+  color: var(--lime);
+}
+.footer-actions {
+  margin-top: clamp(2rem, 3.75vw, 4.5rem);
+}
+.site-footer .footer-cta {
+  margin: 0;
+  min-height: max(44px, calc(62 * var(--design-unit)));
+  font-size: max(0.95rem, calc(20 * var(--design-unit)));
+}
+.footer-cta .primary-cta-face {
+  box-shadow: 4px 5px 0 #475813;
+}
+.footer-social {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+}
+a.footer-social:hover {
+  filter: brightness(1.16);
+}
+.footer-social-whatsapp {
+  background: #29d146;
+}
+.footer-social-whatsapp img {
+  mask: url("/footer-images/whatsapp-mask.svg") center / contain no-repeat;
+}
+.footer-social-instagram {
+  background: linear-gradient(#d30198, #f29208);
+}
+.footer-social-linkedin {
+  background: #0a66c2;
+}
+.footer-social-mail {
+  background: #b21a1a;
+}
+.footer-signature {
+  aspect-ratio: 1420 / 400;
+}
+.footer-signature img {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+.footer-bottom {
+  border: 0;
+  padding: 0;
+  margin-top: clamp(1.75rem, 3.9vw, 4.7rem);
+}
+.footer-bottom small {
+  font-size: clamp(0.78rem, 0.84vw, 1rem);
+}
+.footer-bottom .footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--lime);
+  font:
+    700 clamp(0.8rem, 0.84vw, 1rem)/1.2 "Space Grotesk",
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.footer-top img {
+  transform: rotate(-90deg);
+}
+@media (min-width: 1921px) {
+  .site-footer {
+    background-size: auto, cover, auto;
+  }
+}
+@media (max-width: 800px) {
+  .saloci-footer {
+    width: min(calc(100% - 2 * var(--mobile-page-inset)), 38rem);
+    padding-top: 4rem;
+  }
+  .footer-lead {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .site-footer .footer-nav {
+    justify-items: start;
+  }
+  .footer-nav ul {
+    text-align: left;
+  }
+  .footer-actions {
+    justify-content: space-between;
+    gap: 1.3rem;
+  }
+  .footer-signature {
+    margin-top: 3.5rem;
+  }
+  .site-footer {
+    background-size:
+      auto,
+      auto 69%,
+      auto;
+  }
+}

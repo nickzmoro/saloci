@@ -1,0 +1,15 @@
+.services {
+  background: #0d0f2b;
+}
+.service {
+  border-top: 1px solid #f1f4ff44;
+}
+.service p {
+  color: #d3d8f2;
+  line-height: 1.65;
+  margin: 0.9rem 0 1.45rem;
+  max-width: 27rem;
+}
+.service .section-link {
+  margin-top: auto;
+}

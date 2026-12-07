@@ -1,0 +1,3 @@
+body:has([data-cursor-exempt]:hover) .saloci-target-cursor {
+  visibility: hidden;
+}

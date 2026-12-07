@@ -1,0 +1,59 @@
+.rolling-label {
+  min-width: 0;
+}
+.rolling-label-word {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.rolling-label-row {
+  display: block;
+  grid-area: 1 / 1;
+}
+.rolling-label-letter {
+  display: inline-block;
+  transition: transform 0.33s cubic-bezier(0.62, 0, 0.26, 1) var(--letter-delay);
+}
+.rolling-label-incoming {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rolling-label-incoming .rolling-label-letter {
+  transform: translateY(100%);
+}
+.rolling-label-trigger:not(:disabled):is(:focus-visible, :active)
+  .rolling-label-outgoing
+  .rolling-label-letter {
+  transform: translateY(-100%);
+}
+.rolling-label-trigger:not(:disabled):is(:focus-visible, :active)
+  .rolling-label-incoming
+  .rolling-label-letter {
+  transform: translateY(0);
+}
+@media (hover: hover) {
+  .rolling-label-trigger:not(:disabled):hover
+    .rolling-label-outgoing
+    .rolling-label-letter {
+    transform: translateY(-100%);
+  }
+  .rolling-label-trigger:not(:disabled):hover
+    .rolling-label-incoming
+    .rolling-label-letter {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rolling-label-trigger .rolling-label-letter {
+    transition: none;
+  }
+  .rolling-label-trigger .rolling-label-incoming {
+    display: none;
+  }
+  .rolling-label-trigger .rolling-label-outgoing .rolling-label-letter {
+    transform: none !important;
+  }
+}

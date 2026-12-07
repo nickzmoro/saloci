@@ -1,0 +1,54 @@
+.work-process {
+  border-top: 1px solid #f1f4ff24;
+  background: linear-gradient(150deg, #101232 10%, #151948 72%, #1c2155);
+}
+.work-process-inner {
+  width: min(100%, 100rem);
+  min-height: 75svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-inline: auto;
+  padding: clamp(4.4rem, 12vh, 10rem) clamp(1.25rem, 5.3vw, 5.5rem);
+}
+.work-process h2 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(3rem, 6.7vw, 6.7rem);
+  line-height: 0.93;
+  font-weight: 650;
+  letter-spacing: -0.071em;
+  margin: 0 0 clamp(2rem, 6.5vw, 5.4rem);
+}
+.work-process-steps li {
+  border-top: 1px solid #f1f4ff45;
+  padding-top: 1.2rem;
+}
+.work-process-number {
+  color: var(--lime);
+  font-size: 0.83rem;
+  font-family: "Space Grotesk";
+}
+.work-process-steps h3 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.55rem, 2.45vw, 2.65rem);
+  font-weight: 620;
+  letter-spacing: -0.048em;
+  line-height: 1.03;
+  margin: 0.95rem 0 0.85rem;
+  text-wrap: balance;
+}
+.work-process-steps p {
+  color: #d4d8f0;
+  max-width: 25rem;
+  line-height: 1.65;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .work-process-steps {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+.work-process-inner {
+  min-height: 0;
+}
