@@ -3,24 +3,24 @@ import { ContactLink, type ContactTopic } from './contact-link'
 
 import { ArrowIcon } from './ui/arrow-icon'
 
-const services: { id: string; name: string; description: string; action: string; topic: ContactTopic }[] = [
+export const services: { id: string; name: string; description: string; action: string; topic: ContactTopic }[] = [
   {
     id: 'sites',
-    name: 'Sites',
-    description: 'Apresente seu trabalho, responda às perguntas mais comuns e facilite o contato de quem já quer comprar ou pedir um orçamento.',
+    name: 'Criação de sites',
+    description: 'Criamos sites institucionais e landing pages para apresentar seu negócio, divulgar serviços e facilitar pedidos de orçamento.',
     action: 'Conversar sobre meu site',
     topic: 'Site',
   },
   {
     id: 'sistemas',
-    name: 'Sistemas',
-    description: 'Organize tarefas que se repetem, como receber pedidos, acompanhar etapas e consultar informações da operação.',
+    name: 'Sistemas sob medida',
+    description: 'Desenvolvemos sistemas para organizar tarefas do dia a dia, como receber pedidos, acompanhar etapas e consultar dados da operação.',
     action: 'Conversar sobre meu sistema',
     topic: 'Sistema',
   },
   {
     id: 'suporte',
-    name: 'Suporte',
+    name: 'Suporte técnico',
     description: 'Corrija problemas, atualize conteúdo e melhore formulários ou integrações do site ou sistema que você já usa.',
     action: 'Conversar sobre suporte',
     topic: 'Suporte',

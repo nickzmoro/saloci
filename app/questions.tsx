@@ -1,7 +1,7 @@
 import { RollingLabel } from './ui/rolling-label'
 
 const questions = [
-  ['Quanto custa e quanto tempo leva?', 'O orçamento e o prazo dependem das páginas, dos recursos, das integrações e do material que já existe. Depois de conversar sobre o projeto, definimos o escopo, a estimativa e os custos recorrentes que precisam ser considerados.'],
+  ['Quanto custa e quanto tempo leva criar um site ou sistema?', 'O orçamento e o prazo dependem das páginas, dos recursos, das integrações e do material que já existe. Depois de conversar sobre o projeto, definimos o escopo, a estimativa e os custos recorrentes que precisam ser considerados.'],
   ['O que preciso para começar meu primeiro site?', 'Conte o que seu negócio oferece, quem você atende e o que gostaria que a pessoa fizesse no site, como pedir um orçamento ou fazer um pedido. Se já tiver logo, fotos, textos ou referências, pode enviar junto.'],
   ['Qual é a diferença entre site institucional, landing page e loja online?', 'O site institucional apresenta a empresa e seus serviços. A landing page concentra a atenção em uma ação, como pedir um orçamento. A loja online organiza produtos e pedidos e pode incluir pagamento e cálculo de frete.'],
   ['Já tenho um site. Dá para melhorar o que existe?', 'Sim. Primeiro avaliamos a plataforma, os acessos e o que está dificultando a navegação ou o atendimento. Assim dá para decidir se vale ajustar páginas específicas ou refazer parte da estrutura.'],
