@@ -1650,25 +1650,21 @@ article[id] {
 @media (max-width: 800px) {
   .site-header {
     --grid-inset: 6%;
-    position: relative;
     --header-offset: 1.3rem;
+    --mobile-header-control-size: 2.75rem;
+    position: fixed;
+    inset-inline: 0;
   }
-  .site-header[data-floating="true"] {
-    --grid-inset: 3.3%;
-  }
-  .site-header[data-floating="true"] .figma-hero-topbar {
+  .site-header .figma-hero-topbar {
+    top: var(--header-offset);
+    height: var(--mobile-header-control-size);
     flex-direction: row;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem 0.7rem;
+    transform: none;
   }
-  .site-header[data-floating="true"] .figma-hero-brand img {
-    width: clamp(5.2rem, 18.5vw, 7.8rem);
-  }
-  .site-header[data-floating="true"] .figma-hero-nav {
-    gap: 0.35rem 0.57rem;
-    font-size: 0.72rem;
-    padding: 0.53rem 0.66rem;
+  .site-header .figma-hero-brand img {
+    width: auto;
+    height: 32px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1844,12 +1840,15 @@ article[id] {
   }
   .site-header .mobile-navigation .sm-toggle {
     color: #fff;
-    min-height: 2.75rem;
-    padding: 0.35rem 0.65rem;
-  }
-  .site-header[data-floating="true"] .mobile-navigation .sm-toggle {
+    width: var(--mobile-header-control-size);
+    height: var(--mobile-header-control-size);
+    justify-content: center;
+    padding: 0;
     border-radius: 999px;
-    background: #11132f99;
+    transition: background-color 200ms ease;
+  }
+  .site-header[data-scrolled="true"] .mobile-navigation .sm-toggle {
+    background: color-mix(in srgb, var(--night) 30%, transparent);
     backdrop-filter: blur(12px);
   }
   .site-header .mobile-navigation [data-open] .sm-toggle {
@@ -1904,12 +1903,10 @@ article[id] {
   .mobile-navigation .sm-scope .staggered-menu-panel[aria-hidden="true"] {
     visibility: hidden;
   }
-  .mobile-navigation .sm-panel-itemLabel,
-  .mobile-navigation .sm-toggle-textInner {
+  .mobile-navigation .sm-panel-itemLabel {
     transform: none !important;
   }
-  .mobile-navigation .sm-prelayers,
-  .mobile-navigation .sm-toggle-textWrap {
+  .mobile-navigation .sm-prelayers {
     display: none !important;
   }
 }
@@ -1931,14 +1928,7 @@ article[id] {
 .portfolio-preview:has(canvas) .portfolio-preview-static {
   visibility: hidden;
 }
-@media (prefers-reduced-motion: reduce) {
-  .site-header .mobile-navigation .sm-toggle::before {
-    content: "Menu";
-  }
-  .site-header .mobile-navigation [data-open] .sm-toggle::before {
-    content: "Fechar";
-  }
-}
+
 
 .brand-arrow {
   flex: none;

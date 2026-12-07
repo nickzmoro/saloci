@@ -40,6 +40,8 @@ export function SiteHeader() {
         return bounds.top <= probe && bounds.bottom > probe
       })
       const tone = surface?.matches('.scroll-scene, .light-section, [data-header-tone="light"]') ? 'light' : 'dark'
+      const scrolled = String(window.scrollY > 0)
+      if (element.dataset.scrolled !== scrolled) element.dataset.scrolled = scrolled
       if (element.dataset.floating !== String(floating)) element.dataset.floating = String(floating)
       if (element.dataset.tone !== tone) element.dataset.tone = tone
     }
