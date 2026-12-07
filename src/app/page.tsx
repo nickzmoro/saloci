@@ -1,3 +1,4 @@
+import { FloatingWhatsApp } from '@/components/ui/floating-whatsapp'
 import { RollingLabel } from '@/components/ui/rolling-label'
 import { Hero } from '@/components/sections/hero/hero'
 import { SiteHeader } from '@/components/layout/header'
@@ -34,6 +35,7 @@ export default function Home() {
         <Contact />
       </main>
       <SiteFooter />
+      <FloatingWhatsApp />
       <SiteCursor />
     </div>
   )
