@@ -641,7 +641,6 @@ button:focus-visible {
 .questions .questions-cta {
   --design-unit: 1px;
   margin: 0;
-  width: min(100%, 13rem);
   min-height: 44px;
   font-size: 1rem;
 }
@@ -1394,25 +1393,25 @@ article[id] {
 .figma-hero-cta {
   position: relative;
   display: inline-flex;
-  justify-content: space-between;
+  max-width: 100%;
+  justify-content: center;
   align-items: center;
   margin-top: calc(50 * var(--design-unit));
-  width: calc(342 * var(--design-unit));
-  min-height: calc(70 * var(--design-unit));
+  min-height: max(44px, calc(62 * var(--design-unit)));
   border-radius: calc(5 * var(--design-unit));
   color: var(--night);
   text-decoration: none;
   text-transform: uppercase;
   font:
-    700 calc(20 * var(--design-unit))/1.2 "Space Grotesk",
+    700 clamp(.93rem, calc(20 * var(--design-unit)), 1.25rem)/1.2 "Space Grotesk",
     system-ui,
     sans-serif;
   letter-spacing: calc(-1 * var(--design-unit));
 }
-.figma-hero-cta-arrow {
+.figma-hero-cta-face > :is(.figma-hero-cta-arrow, .brand-arrow) {
   flex: none;
-  width: calc(20 * var(--design-unit));
-  height: auto;
+  width: 1em;
+  height: 1em;
 }
 
 @media (max-width: 800px) {
@@ -1463,13 +1462,9 @@ article[id] {
   .figma-hero-cta {
     margin-top: 1.5rem;
     min-height: 3rem;
-    width: min(100%, 18.5rem);
     font-size: 0.93rem;
     letter-spacing: -0.04em;
     border-radius: 0.26rem;
-  }
-  .figma-hero-cta-arrow {
-    width: 1rem;
   }
   .figma-hero-mask {
     inset: 68% 0 0;
@@ -1525,12 +1520,12 @@ article[id] {
 .figma-hero-cta-face {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: .72em;
   min-height: inherit;
   width: 100%;
   border-radius: inherit;
-  padding: 0 calc(22 * var(--design-unit));
+  padding: .65em 1.1em;
   background: var(--lime);
   box-shadow: calc(6.24 * var(--design-unit)) calc(6 * var(--design-unit)) 0
     #475813;
@@ -1574,7 +1569,7 @@ article[id] {
 }
 @media (max-width: 800px) {
   .figma-hero-cta-face {
-    padding: 0 1rem;
+
     box-shadow: 4px 4px 0 #475813;
   }
 }
@@ -2200,7 +2195,6 @@ body:has([data-cursor-exempt]:hover) .saloci-target-cursor {
 }
 .site-footer .footer-cta {
   margin: 0;
-  width: calc(225 * var(--design-unit));
   min-height: max(44px, calc(62 * var(--design-unit)));
   font-size: max(0.95rem, calc(20 * var(--design-unit)));
 }
@@ -2390,7 +2384,6 @@ a.footer-social:hover {
   --design-unit: 1px;
   margin: 0;
   padding: 0;
-  width: min(100%, 14rem);
   min-height: 3.15rem;
   font-size: 0.95rem;
   border-radius: 5px;
