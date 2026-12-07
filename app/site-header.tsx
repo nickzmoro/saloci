@@ -22,6 +22,7 @@ export function SiteHeader() {
     const scene = hero?.querySelector<HTMLElement>('.figma-hero')
     const surfaces = Array.from(document.querySelectorAll<HTMLElement>('main > section, .site-footer'))
     if (!hero || !scene) return
+    const desktop = window.matchMedia('(min-width: 801px)')
     let raf = 0
 
     function update() {
@@ -35,15 +36,29 @@ export function SiteHeader() {
         ? heroBounds.bottom <= stageHeight + 1
         : heroBounds.bottom <= probe
 
+      const maskHeight = desktop.matches ? Number.parseFloat(getComputedStyle(element, '::before').height) : 0
+      const surfaceProbe = Math.max(probe, maskHeight * 0.8)
       const surface = surfaces.find(section => {
         const bounds = section.getBoundingClientRect()
-        return bounds.top <= probe && bounds.bottom > probe
+        return bounds.top <= surfaceProbe && bounds.bottom > surfaceProbe
       })
       const tone = surface?.matches('.scroll-scene, .light-section, [data-header-tone="light"]') ? 'light' : 'dark'
+      const style = surface && getComputedStyle(surface)
+      const paletteColor = !desktop.matches && style?.getPropertyValue('--panel-bg').trim()
+      const background = style?.backgroundColor
+      const color = paletteColor || (background !== 'rgba(0, 0, 0, 0)' ? background : undefined) || ''
+      if (element.style.getPropertyValue('--header-mask-color') !== color) {
+        element.style.setProperty('--header-mask-color', color)
+      }
       const scrolled = String(window.scrollY > 0)
       if (element.dataset.scrolled !== scrolled) element.dataset.scrolled = scrolled
       if (element.dataset.floating !== String(floating)) element.dataset.floating = String(floating)
       if (element.dataset.tone !== tone) element.dataset.tone = tone
+
+      if (desktop.matches && surface?.matches('.portfolio') &&
+        surface.getAnimations().some(animation => animation.playState === 'running')) {
+        schedule()
+      }
     }
 
     function schedule() {

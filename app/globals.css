@@ -1601,6 +1601,23 @@ article[id] {
   z-index: 18;
   pointer-events: none;
 }
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--header-offset) + var(--mobile-header-control-size, 3.5rem) + 2.75rem);
+  background-color: var(--header-mask-color, var(--header-mask-fallback, var(--night)));
+  backdrop-filter: blur(10px);
+  mask-image: linear-gradient(to bottom, #000 16%, #000e 44%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.site-header[data-tone="light"] {
+  --header-mask-fallback: var(--white);
+}
+.site-header[data-floating="true"]:not(:has(.staggered-menu-wrapper[data-open]))::before {
+  opacity: 1;
+}
 .site-header .figma-hero-topbar {
   top: 0;
   transform: translateY(var(--header-offset));
@@ -1665,6 +1682,11 @@ article[id] {
   .site-header .figma-hero-brand img {
     width: auto;
     height: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header::before {
+    transition: opacity 180ms ease;
   }
 }
 @media (prefers-reduced-motion: reduce) {
