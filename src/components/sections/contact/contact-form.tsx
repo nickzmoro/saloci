@@ -1,6 +1,5 @@
 'use client'
 
-import 'flag-icons/css/flag-icons.min.css'
 import { AsYouType, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js'
 import { salociWhatsApp } from '@/lib/contact-data'
 import { RollingLabel } from '@/components/ui/rolling-label'
@@ -15,6 +14,20 @@ export function ContactForm({ countries }: { countries: { code: CountryCode; lab
   const [pending, setPending] = useState(false)
   const [whatsAppUrl, setWhatsAppUrl] = useState('')
   const [status, setStatus] = useState('')
+
+  useEffect(() => {
+    const contact = document.getElementById('contato')
+    if (!contact) return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      void import('flag-icons/css/flag-icons.min.css').catch(() => {})
+    }, { rootMargin: '400px 0px' })
+
+    observer.observe(contact)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     function selectTopic(event: Event) {

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { RollingLabel } from '@/components/ui/rolling-label'
 import { ArrowIcon } from '@/components/ui/arrow-icon'
 import { projects } from '@/components/sections/projects/project-data'
@@ -75,12 +76,12 @@ export function ProjectExamples() {
               <figure className="portfolio-panel-image [grid-area:image] m-0 grid content-start [gap:clamp(.55rem,_1.25vw,_.9rem)] min-w-0">
                 <div className="portfolio-browser overflow-hidden [border-radius:clamp(.5rem,_1vw,_.8rem)]">
                   <div className="portfolio-browser-bar flex items-center [gap:.28rem] [height:clamp(.95rem,_1.7vw,_1.4rem)] [padding-inline:.65rem] [border-bottom:1px_solid_#ffffff22]" aria-hidden="true"><i /><i /><i /></div>
-                  <img src={'/projetos/vitrine/' + id + '.webp'} alt={'Captura de ' + name} width={1600} height={height} loading="lazy" decoding="async" />
+                  <Image src={'/projetos/vitrine/' + id + '.webp'} alt={'Captura de ' + name} width={1600} height={height} sizes="(max-width: 760px) 79vw, (max-width: 1600px) 42vw, 700px" loading="lazy" decoding="async" />
                 </div>
                 {additionalScreen && (
                   <div className="portfolio-browser portfolio-browser-detail overflow-hidden [border-radius:clamp(.5rem,_1vw,_.8rem)]">
                     <div className="portfolio-browser-bar flex items-center [gap:.28rem] [height:clamp(.95rem,_1.7vw,_1.4rem)] [padding-inline:.65rem] [border-bottom:1px_solid_#ffffff22]" aria-hidden="true"><i /><i /><i /></div>
-                    <img src={'/projetos/vitrine/' + additionalScreen.file + '.webp'} alt={additionalScreen.alt} width={1600} height={additionalScreen.height} loading="lazy" decoding="async" />
+                    <Image src={'/projetos/vitrine/' + additionalScreen.file + '.webp'} alt={additionalScreen.alt} width={1600} height={additionalScreen.height} sizes="(max-width: 760px) 72vw, (max-width: 1600px) 38vw, 635px" loading="lazy" decoding="async" />
                   </div>
                 )}
               </figure>

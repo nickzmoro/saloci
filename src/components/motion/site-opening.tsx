@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { OpeningSymbol } from "./opening-symbol";
-import "./site-opening.css";
 
 export const siteRevealEvent = "saloci:site-reveal";
 

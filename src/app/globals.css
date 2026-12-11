@@ -12,4 +12,6 @@
 @import "../components/layout/footer.css";
 @import "../components/motion/site-motion.css";
 
+@import "../components/motion/site-opening.css";
+
 @source "../";

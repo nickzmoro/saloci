@@ -89,9 +89,9 @@ export function SiteHeader() {
       <div className="header-bar">
         <a data-intro-reveal className="header-brand flex-none" href="#inicio" aria-label="Saloci — início" ref={brand}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="site-logo-light" src="/hero/signature.png" width={1919} height={415} alt="" />
+          <img className="site-logo-light" src="/hero/signature-288.webp" srcSet="/hero/signature-288.webp 288w, /hero/signature-576.webp 576w" sizes="(max-width: 800px) 148px, clamp(120px, 9.0625vw, 192px)" width={1919} height={415} alt="" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="site-logo-dark invisible" src="/hero/signature-dark.png" width={1919} height={415} alt="" />
+          <img className="site-logo-dark invisible" fetchPriority="low" src="/hero/signature-dark-288.webp" srcSet="/hero/signature-dark-288.webp 288w, /hero/signature-dark-576.webp 576w" sizes="(max-width: 800px) 148px, clamp(120px, 9.0625vw, 192px)" width={1919} height={415} alt="" />
         </a>
         <nav data-intro-reveal className="header-nav" aria-label="Navegação principal">
           {navigation.map(({ label, href }) => (
