@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { siteRevealEvent } from './site-opening'
 
 const revealStart = { opacity: 0.18, y: 12, filter: 'blur(4px)' }
@@ -22,7 +21,6 @@ export function ScrollReveals() {
     const landing = marker.current?.closest('.landing')
     if (!landing) return
 
-    gsap.registerPlugin(ScrollTrigger)
     const motion = gsap.matchMedia()
 
     motion.add('(prefers-reduced-motion: no-preference)', (context) => {
@@ -41,25 +39,24 @@ export function ScrollReveals() {
         revealIntro()
       }
 
+      const reveal = context.add('revealOnEnter', (element: HTMLElement) => {
+        gsap.fromTo(element, revealStart, revealEnd)
+      })
+      const observer = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue
+          observer.unobserve(target)
+          reveal(target)
+        }
+      })
       for (const element of landing.querySelectorAll<HTMLElement>('[data-scroll-reveal]')) {
-        if (element.getBoundingClientRect().top < window.innerHeight) continue
-
-        gsap.fromTo(
-          element,
-          revealStart,
-          {
-            ...revealEnd,
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: element,
-              start: 'top bottom',
-              once: true,
-              fastScrollEnd: true,
-            },
-          },
-        )
+        if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element)
       }
-      return () => window.removeEventListener(siteRevealEvent, revealIntro)
+
+      return () => {
+        observer.disconnect()
+        window.removeEventListener(siteRevealEvent, revealIntro)
+      }
     }, landing)
 
     return () => motion.revert()

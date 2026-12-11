@@ -54,7 +54,7 @@
 .site-footer {
   background:
     linear-gradient(to bottom, var(--night) 30%, transparent 57%),
-    url("/footer-images/gradient.webp") center bottom / 100% 74% no-repeat,
+    url("/footer-images/gradient-1440.webp") center bottom / 100% 74% no-repeat,
     var(--night);
 }
 .saloci-footer {
@@ -190,6 +190,9 @@ a.footer-social:hover {
   }
 }
 @media (max-width: 800px) {
+  .site-footer {
+    background-image: linear-gradient(to bottom, var(--night) 30%, transparent 57%), url("/footer-images/gradient-720.webp");
+  }
   .saloci-footer {
     width: min(calc(100% - 2 * var(--mobile-page-inset)), 38rem);
     padding-top: 4rem;

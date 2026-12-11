@@ -1,11 +1,22 @@
 'use client'
 
-import { AsYouType, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js'
+import type { CountryCode } from 'libphonenumber-js'
 import { salociWhatsApp } from '@/lib/contact-data'
 import { RollingLabel } from '@/components/ui/rolling-label'
 import { ArrowIcon } from '@/components/ui/arrow-icon'
 import { useEffect, useState, type FormEvent } from 'react'
 import { contactTopicEvent, contactTopics, type ContactTopic } from '@/components/ui/contact-link'
+
+type PhoneTools = typeof import('libphonenumber-js')
+let phoneRequest: Promise<PhoneTools> | undefined
+
+function loadPhoneTools() {
+  phoneRequest ??= import('libphonenumber-js').catch(error => {
+    phoneRequest = undefined
+    throw error
+  })
+  return phoneRequest
+}
 
 export function ContactForm({ countries }: { countries: { code: CountryCode; label: string; dial: string }[] }) {
   const [topic, setTopic] = useState<ContactTopic>(contactTopics[3])
@@ -14,6 +25,18 @@ export function ContactForm({ countries }: { countries: { code: CountryCode; lab
   const [pending, setPending] = useState(false)
   const [whatsAppUrl, setWhatsAppUrl] = useState('')
   const [status, setStatus] = useState('')
+  const [phoneTools, setPhoneTools] = useState<PhoneTools>()
+  const dialCode = countries.find(item => item.code === country)?.dial ?? ''
+
+  function preloadPhoneTools() {
+    void loadPhoneTools().then(setPhoneTools, () => {})
+  }
+
+  useEffect(() => {
+    if (phoneTools) {
+      setPhone(value => new phoneTools.AsYouType(country).input(value))
+    }
+  }, [country, phoneTools])
 
   useEffect(() => {
     const contact = document.getElementById('contato')
@@ -23,6 +46,7 @@ export function ContactForm({ countries }: { countries: { code: CountryCode; lab
       if (!entry.isIntersecting) return
       observer.disconnect()
       void import('flag-icons/css/flag-icons.min.css').catch(() => {})
+      preloadPhoneTools()
     }, { rootMargin: '400px 0px' })
 
     observer.observe(contact)
@@ -45,7 +69,12 @@ export function ContactForm({ countries }: { countries: { code: CountryCode; lab
     const fields = new FormData(event.currentTarget)
     const name = String(fields.get('name') ?? '').trim()
     const description = String(fields.get('description') ?? '').trim()
-    const number = parsePhoneNumberFromString(phone, { defaultCountry: country, extract: false })
+    if (!phoneTools) {
+      preloadPhoneTools()
+      setStatus('Aguarde a validação do telefone e tente novamente.')
+      return
+    }
+    const number = phoneTools.parsePhoneNumberFromString(phone, { defaultCountry: country, extract: false })
     if (!name || !description || !number?.isPossible()) {
       setStatus('Preencha seu nome, um telefone válido e a mensagem.')
       return
@@ -85,7 +114,7 @@ export function ContactForm({ countries }: { countries: { code: CountryCode; lab
           <h2 data-scroll-reveal className="section-heading" id="contact-title">Conte o que <em>você precisa.</em></h2>
           <p data-scroll-reveal className="section-description">Prepare uma mensagem com o que você quer criar, melhorar ou corrigir.</p>
         </div>
-        <form className="contact-form" onSubmit={prepare}>
+        <form className="contact-form" onFocus={preloadPhoneTools} onSubmit={prepare}>
           <header data-scroll-reveal className="contact-form-heading [padding-bottom:1.1rem]">
             <h3>Prepare sua mensagem</h3>
             <p>Conte um pouco sobre o que você tem em mente.</p>
@@ -107,7 +136,7 @@ export function ContactForm({ countries }: { countries: { code: CountryCode; lab
             <div className="contact-phone grid [grid-template-columns:auto_minmax(0,_1fr)] [gap:0.55rem]">
               <div className="contact-country">
                 <span className={'fi fi-' + country.toLowerCase()} aria-hidden="true" />
-                <span aria-hidden="true">+{getCountryCallingCode(country)}</span>
+                <span aria-hidden="true">+{dialCode}</span>
                 <select aria-label="País e código do telefone" value={country} onChange={(event) => {
                   setCountry(event.currentTarget.value as CountryCode)
                   setPhone('')
@@ -116,8 +145,8 @@ export function ContactForm({ countries }: { countries: { code: CountryCode; lab
                 </select>
               </div>
               <input id="contact-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel-national" placeholder={country === 'BR' ? '(14) 99999-9999' : 'Número com código de área'} value={phone} onChange={(event) => {
-                const digits = event.currentTarget.value.replace(/\D/g, '').slice(0, 15 - getCountryCallingCode(country).length)
-                setPhone(new AsYouType(country).input(digits))
+                const digits = event.currentTarget.value.replace(/\D/g, '').slice(0, 15 - dialCode.length)
+                setPhone(phoneTools ? new phoneTools.AsYouType(country).input(digits) : digits)
               }} required />
             </div>
           </div>

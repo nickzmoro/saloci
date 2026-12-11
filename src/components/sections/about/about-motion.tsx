@@ -20,7 +20,7 @@ const galleryColumns = Array.from({ length: 6 }, (_, index) =>
 function LaptopMockup({ screen }: { screen: string }) {
   return (
     <svg className="about-wall-card" viewBox="0 0 859 785" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <image href={projectImage('n2commerce')} width="859" height="785" />
+      <image href={projectImage('n2commerce-gallery')} width="859" height="785" />
       <foreignObject width="859" height="785">
         <img
           src={`/projetos/vitrine/${screen}.webp`}
@@ -53,7 +53,7 @@ export function AboutWall() {
                 {column.map(({ id, screen }) => screen ? (
                   <LaptopMockup key={id} screen={screen} />
                 ) : (
-                  <img className="about-wall-card" key={id} src={projectImage(id)} alt="" width={400} height={256} loading="lazy" decoding="async" />
+                  <img className="about-wall-card" key={id} src={projectImage(id === 'n2commerce' ? 'n2commerce-gallery' : id)} alt="" width={400} height={256} loading="lazy" decoding="async" />
                 ))}
               </div>
             ))}

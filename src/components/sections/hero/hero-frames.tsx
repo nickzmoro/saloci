@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { siteRevealEvent } from '@/components/motion/site-opening'
 import frames from '@/components/sections/hero/hero-frame-data.json'
 
 const source = '/hero/forest-scroll-v1.mp4'
-const mobileSource = '/hero/forest-mobile-v1.mp4'
+const mobileSource = '/hero/forest-mobile-v2.mp4'
 const frameRate = frames.count / frames.duration
 
 export function HeroFrames() {
@@ -18,6 +19,7 @@ export function HeroFrames() {
 
     const preferences = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce)')
     const mobile = matchMedia('(max-width: 800px)')
+    let opening = document.querySelector<HTMLElement>('[data-site-opening]:not([hidden])')
     let visible = false
     let raf = 0
     let top = 0
@@ -88,7 +90,7 @@ export function HeroFrames() {
       delete element.dataset.frame
       delete element.dataset.playing
       element.loop = mobile.matches
-      if (preferences.matches) {
+      if (preferences.matches || (mobile.matches && opening)) {
         element.removeAttribute('src')
         element.load()
       } else {
@@ -96,6 +98,11 @@ export function HeroFrames() {
         syncPlayback()
       }
       measure()
+    }
+
+    function afterOpening() {
+      opening = null
+      if (mobile.matches) configure()
     }
 
     const intersection = new IntersectionObserver(([entry]) => {
@@ -107,6 +114,7 @@ export function HeroFrames() {
     const resize = new ResizeObserver(measure)
     resize.observe(track)
     resize.observe(stage)
+    window.addEventListener(siteRevealEvent, afterOpening, { once: true })
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', measure, { passive: true })
     document.addEventListener('visibilitychange', syncPlayback)
@@ -125,6 +133,7 @@ export function HeroFrames() {
       mobile.removeEventListener('change', configure)
       video.removeEventListener('playing', showPlayback)
       video.pause()
+      window.removeEventListener(siteRevealEvent, afterOpening)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', measure)
       document.removeEventListener('visibilitychange', syncPlayback)
