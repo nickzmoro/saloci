@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import { siteRevealEvent } from '@/components/motion/site-opening'
 import frames from '@/components/sections/hero/hero-frame-data.json'
 
-const source = '/hero/forest-scroll-v1.mp4'
+const source = '/hero/forest-scroll-v2.mp4'
 const mobileSource = '/hero/forest-mobile-v2.mp4'
 const frameRate = frames.count / frames.duration
 
@@ -35,7 +35,13 @@ export function HeroFrames() {
         delete video!.dataset.frame
         return
       }
-      if (distance >= height || travel <= 0 || video!.readyState < 1 || video!.seeking) return
+      if (distance >= height || travel <= 0) return
+
+      if (!video!.hasAttribute('src')) {
+        video!.src = source
+        return
+      }
+      if (video!.readyState < 1 || video!.seeking) return
 
       const progress = Math.min(1, distance / travel)
       const index = Math.round(progress * (frames.count - 1))
@@ -90,11 +96,11 @@ export function HeroFrames() {
       delete element.dataset.frame
       delete element.dataset.playing
       element.loop = mobile.matches
-      if (preferences.matches || (mobile.matches && opening)) {
+      if (preferences.matches || !mobile.matches || opening) {
         element.removeAttribute('src')
         element.load()
       } else {
-        element.src = mobile.matches ? mobileSource : source
+        element.src = mobileSource
         syncPlayback()
       }
       measure()
