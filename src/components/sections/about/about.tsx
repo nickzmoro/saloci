@@ -1,3 +1,4 @@
+import { projects } from '@/components/sections/projects/project-data'
 import { AboutWall, Relight } from './about-motion'
 
 export function About() {
@@ -14,7 +15,7 @@ export function About() {
           <p data-scroll-reveal>O nome vem de Nicolas, lido de trás para frente e encurtado. A inspiração foi Sualocin, uma estrela que também recebeu um nome invertido.</p>
         </div>
       </div>
-      <AboutWall />
+      <AboutWall projectIds={projects.map(({ id }) => id)} />
     </section>
   )
 }

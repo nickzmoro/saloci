@@ -2,20 +2,12 @@
 
 import { useEffect, useRef } from 'react'
 import { useVisibleMotion } from '@/hooks/use-visible-motion'
-import { projects, projectImage } from '@/components/sections/projects/project-data'
+const projectImage = (id: string) => '/projetos/' + id + '.webp'
 
 const laptopScreens: Record<string, string[]> = {
   zaion: ['zaion', 'zaion-painel'],
   'crm-fidc': ['crm-fidc', 'crm-rotas'],
 }
-
-const galleryItems = projects.flatMap<{ id: string; screen?: string }>(({ id }) =>
-  laptopScreens[id]?.map(screen => ({ id: screen, screen })) ?? [{ id }],
-)
-
-const galleryColumns = Array.from({ length: 6 }, (_, index) =>
-  galleryItems.filter((_, imageIndex) => imageIndex % 3 === index % 3),
-)
 
 function LaptopMockup({ screen }: { screen: string }) {
   return (
@@ -40,7 +32,14 @@ function LaptopMockup({ screen }: { screen: string }) {
   )
 }
 
-export function AboutWall() {
+export function AboutWall({ projectIds }: { projectIds: string[] }) {
+  const galleryItems = projectIds.flatMap<{ id: string; screen?: string }>(id =>
+    laptopScreens[id]?.map(screen => ({ id: screen, screen })) ?? [{ id }],
+  )
+  const galleryColumns = Array.from({ length: 6 }, (_, index) =>
+    galleryItems.filter((_, imageIndex) => imageIndex % 3 === index % 3),
+  )
+
   const { ref, active } = useVisibleMotion('(prefers-reduced-motion: no-preference)', '150px')
 
   return (

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import StaggeredMenu from '@/components/react-bits/StaggeredMenu'
+import { MobileNavigation } from './mobile-navigation'
 import { RollingLabel } from '@/components/ui/rolling-label'
 
 const navigation = [
@@ -101,17 +101,7 @@ export function SiteHeader() {
           ))}
         </nav>
       </div>
-      <div className="mobile-navigation">
-          <StaggeredMenu
-            isFixed
-            colors={['#3036b8', '#ccff33']}
-            items={navigation.map(({ label, href }) => ({ label, ariaLabel: label, link: href }))}
-            displaySocials={false}
-            displayItemNumbering={false}
-            changeMenuColorOnOpen={false}
-            accentColor="#3036b8"
-          />
-        </div>
+      <MobileNavigation items={navigation.map(({ label, href }) => ({ label, ariaLabel: label, link: href }))} />
     </header>
   )
 }
